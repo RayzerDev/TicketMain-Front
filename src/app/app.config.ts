@@ -3,7 +3,7 @@ import { provideRouter } from '@angular/router';
 
 import { routes } from './app.routes';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
-import {HTTP_INTERCEPTORS, provideHttpClient} from "@angular/common/http";
+import {provideHttpClient, withInterceptors} from "@angular/common/http";
 import {jwtInterceptor} from "./interceptors/jwt.interceptor";
 
 export const appConfig: ApplicationConfig = {
@@ -11,6 +11,8 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     provideAnimationsAsync(),
     provideHttpClient(),
-    { provide: HTTP_INTERCEPTORS, useValue: jwtInterceptor, multi: true }
+    provideHttpClient(withInterceptors([
+      jwtInterceptor,
+    ]))
   ]
 };

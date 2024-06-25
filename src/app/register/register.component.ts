@@ -20,11 +20,11 @@ export class RegisterComponent implements OnInit {
   ngOnInit(): void {
     this.registerForm = this.formBuilder.group({
       email: ['', Validators.required],
-      name: ['', Validators.required],
+      nom: ['', Validators.required],
       prenom: ['', Validators.required],
       adresse: ['', Validators.required],
       ville: ['', Validators.required],
-      codePostal: ['', Validators.required],
+      code_postal: ['', Validators.required],
       password: ['', Validators.required]
     });
   }

@@ -19,18 +19,20 @@ export class AuthService {
   private userSubject: BehaviorSubject<User> = new BehaviorSubject<User>(ANONYMOUS_USER);
   public user$: Observable<User> = this.userSubject.asObservable();
 
-  isLoggedIn$: Observable<boolean> = this.user$.pipe(map(user => !!user.id));
+  isLoggedIn$: Observable<boolean> = this.user$.pipe(map(user => user.id !== ANONYMOUS_USER.id));
   isLoggedOut$: Observable<boolean> = this.isLoggedIn$.pipe(map(isLoggedIn => !isLoggedIn));
 
   constructor(private http: HttpClient,
               private router: Router) {}
 
   login(credential: LoginRequest): Observable<User> {
-    return this.http.post<any>(`${environment.apiUrl}/login`, credential, httpOptions)
+    console.log(credential);
+    return this.http.post<any>(`${environment.apiUrl}/api/login`, credential, httpOptions)
       .pipe(
         map(rep => {
           const user = {...rep.user, jwtToken: rep.authorisation.token};
           this.userSubject.next(user);
+          console.log(this.userValue)
           return user;
         }),
         shareReplay(),
@@ -42,23 +44,27 @@ export class AuthService {
   }
 
   register(request: RegisterRequest): Observable<User> {
-    return this.http.post<any>(`${environment.apiUrl}/register`, request, httpOptions).pipe(
-      map(rep => {
-        const user = {...rep.user, jwtToken: rep.authorisation.token};
-        this.userSubject.next(user);
-        return user;
-      }),
-      shareReplay(),
-      catchError(err => {
-        console.log(err);
-        this.userSubject.next(ANONYMOUS_USER);
-        throw new Error(`register result : ${err}`)
-      })
-    )
+    console.log(request);
+    return this.http.post<any>(`${environment.apiUrl}/api/register`, request, httpOptions)
+      .pipe(
+        map(rep => {
+          const user = {...rep.client, jwtToken: rep.authorisation.token};
+          this.userSubject.next(user);
+          console.log(this.userValue);
+          return user;
+        }),
+        shareReplay(),
+        catchError(err => {
+          console.log(err);
+          this.userSubject.next(ANONYMOUS_USER);
+          throw new Error(`register result : ${err}`)
+        })
+      );
   }
 
   logout(): void {
-    this.http.post<any>(`${environment.apiUrl}/logout`, {}, httpOptions)
+    console.log("logout");
+    this.http.post<any>(`${environment.apiUrl}/api/logout`, {}, httpOptions)
       .pipe()
       .subscribe();
     this.userSubject.next(ANONYMOUS_USER);
@@ -66,7 +72,7 @@ export class AuthService {
   }
 
   me(): Observable<User> {
-    return this.http.get<any>(`${environment.apiUrl}/me`, httpOptions)
+    return this.http.get<any>(`${environment.apiUrl}/api/me`, httpOptions)
       .pipe(
         map(rep => rep.user),
         catchError(err => throwError(err))
