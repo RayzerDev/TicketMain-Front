@@ -1,0 +1,76 @@
+<div class="text-zinc-950">
+  <h1 class="text-3xl font-bold mb-4 text-center">Evenements</h1>
+
+  <div class="flex flex-col space-y-4 mb-6">
+    <div class="flex flex-col space-y-2">
+      <label for="filtreType" class="text-lg font-semibold">Filtrer par type</label>
+      <select id="filtreType" [(ngModel)]="selectedType" class="p-2 border border-gray-300 rounded-md">
+        <option value="noFilter">Tous les types</option>
+        @for (type of evenementService.tousLesTypesEvenement; track type) {
+          <option value="{{ type }}">{{ type }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="flex flex-col space-y-2">
+      <label for="filtreLieu" class="text-lg font-semibold">Filtrer par lieu</label>
+      <select id="filtreLieu" [(ngModel)]="selectedLieu" class="p-2 border border-gray-300 rounded-md">
+        <option value="noFilter">Tous les lieux</option>
+        @for (lieu of evenementService.lieuxValue; track lieu) {
+          <option value="{{ lieu.id }}">{{ lieu.nom }}</option>
+        }
+      </select>
+    </div>
+
+    <button (click)="fetchEvenements()" class="p-2 bg-blue-500 text-white rounded-md hover:bg-blue-600">Appliquer filtres</button>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+      @for (evenement of evenements; track evenement) {
+        <mat-card class=" p-2">
+          <mat-card-header>
+            <h2 class="font-bold text-center">{{ evenement.titre }}</h2>
+          </mat-card-header>
+          <mat-card-content>
+            <div class="flex flex-col gap-6">
+              <p>{{ evenement.type }}</p>
+              <p>{{ evenement.date_event }}</p>
+              <div>
+                <h2 class="font-xl font-bold">Lieu :</h2>
+                <p>{{ evenement.lieu.nom }}</p>
+                <p>{{ evenement.lieu.adresse }} - {{ evenement.lieu.ville }}</p>
+              </div>
+
+              @if(evenement.artistes.length > 0) {
+                <h2 class="font-xl font-bold">Artistes:</h2>
+                @for(artiste of evenement.artistes; track artiste) {
+                  <p>{{ artiste.nom }}</p>
+                }
+              }
+            </div>
+          </mat-card-content>
+          <mat-card-actions class="self-center">
+            <button mat-flat-button (click)="router.navigateByUrl('/evenements/' + evenement.id)">
+              <div>
+                <mat-icon class="content-center">visibility</mat-icon>
+              </div>
+            </button>
+            @if(authService.userValue.role === "ADMIN" || authService.userValue.role === "GESTIONNAIRE") {
+              <button mat-flat-button (click)="router.navigateByUrl('/evenement/' + evenement.id + '/edit')">
+                <div class="self-center">
+                  <mat-icon>edit</mat-icon>
+                </div>
+              </button>
+            }
+            @if(authService.userValue.role === "ADMIN") {
+              <button mat-flat-button (click)="supprimeEvenement(evenement.id)">
+                <div class="self-center">
+                  <mat-icon>delete</mat-icon>
+                </div>
+              </button>
+            }
+          </mat-card-actions>
+        </mat-card>
+      }
+    </div>
+</div>
