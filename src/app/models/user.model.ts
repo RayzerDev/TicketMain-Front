@@ -21,7 +21,7 @@ export const ANONYMOUS_USER: User = {
 }
 
 export interface Client {
-  id?: number;
+  id: number;
   nom: string;
   prenom: string;
   adresse: string;
@@ -36,6 +36,16 @@ export const ANONYMOUS_CLIENT: Client = {
   adresse: '',
   ville: '',
   code_postal: '',
+}
+
+export interface ClientGestionnaire {
+  client: Client,
+  user: User
+}
+
+export const ANONYMOUS_CLIENT_GESTIONNAIRE: ClientGestionnaire = {
+  client: ANONYMOUS_CLIENT,
+  user: ANONYMOUS_USER
 }
 
 export interface LoginRequest {
