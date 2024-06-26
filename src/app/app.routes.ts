@@ -3,11 +3,17 @@ import {AccueilComponent} from "./accueil/accueil.component";
 import {LoginComponent} from "./login/login.component";
 import {RegisterComponent} from "./register/register.component";
 import {ProfilComponent} from "./profil/profil.component";
+import {ContactComponent} from "./contact/contact.component";
+import {AproposComponent} from "./apropos/apropos.component";
+import {NotFoundComponent} from "./not-found/not-found.component";
 
 export const routes: Routes = [
   {path: '', redirectTo: 'accueil', pathMatch: 'full'},
   {path: 'accueil', component: AccueilComponent},
   {path: 'login', component: LoginComponent},
   {path: 'register', component: RegisterComponent},
-  {path: 'profil', component: ProfilComponent}
+  {path: 'profil', component: ProfilComponent},
+  {path: 'contact', component: ContactComponent},
+  {path: 'aPropos', component: AproposComponent},
+  {path: '**', component: NotFoundComponent}
 ];

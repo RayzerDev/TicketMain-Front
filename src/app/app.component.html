@@ -27,8 +27,12 @@
       </a>
     </div>
     <div class="flex flex-row justify-center gap-3">
-      <p>Contacts</p>
-      <p>A propos</p>
+      <button (click)="router.navigateByUrl('/contact')" class="border-b border-zinc-950 hover:border-amber-50">
+        Contacts
+      </button>
+      <button (click)="router.navigateByUrl('/aPropos')" class="border-b border-zinc-950 hover:border-amber-50">
+        A propos
+      </button>
     </div>
   </footer>
 </div>
