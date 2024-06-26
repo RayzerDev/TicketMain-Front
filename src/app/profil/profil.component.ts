@@ -1,8 +1,9 @@
 import {Component, OnInit} from '@angular/core';
-import {ANONYMOUS_CLIENT, Client, User} from "../models/user.model";
+import {ANONYMOUS_CLIENT, ANONYMOUS_USER, Client, User} from "../models/user.model";
 import {AuthService} from "../services/auth.service";
 import {AsyncPipe} from "@angular/common";
 import {FormsModule} from "@angular/forms";
+import {filter} from "rxjs";
 
 @Component({
   selector: 'app-profil',
@@ -20,16 +21,18 @@ export class ProfilComponent implements OnInit {
   user: User = this.authService.userValue;
   isModifFormOpen: boolean = false;
 
-  constructor(protected authService: AuthService) {
-    this.authService.me();
-    console.log(this.client)
-  }
+  constructor(protected authService: AuthService) {}
 
   ngOnInit() {
-    this.authService.me().subscribe((client: Client) => {
-      this.client = client;
-      this.user = this.authService.userValue;
-    });
+    this.authService.user$
+      .pipe(filter(user => user && user.id !== ANONYMOUS_USER.id)) // Only subscribe when user is not anonymous
+      .subscribe(user => {
+        this.user = user;
+        this.authService.me().subscribe((client: Client) => {
+          this.client = client;
+          console.log(this.client);
+        });
+      });
   }
 
   closeModifForm() {
