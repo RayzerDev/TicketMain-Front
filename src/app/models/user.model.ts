@@ -20,17 +20,25 @@ export const ANONYMOUS_USER: User = {
   jwtToken: ''
 }
 
-export interface LoginRequest {
-  email: string;
-  password: string;
-}
-
-export interface RegisterRequest {
-  email: string;
+export interface Client {
+  id?: number;
   nom: string;
   prenom: string;
   adresse: string;
   ville: string;
   code_postal: string;
+}
+
+export const ANONYMOUS_CLIENT: Client = {
+  id: -1,
+  nom: '',
+  prenom: '',
+  adresse: '',
+  ville: '',
+  code_postal: '',
+}
+
+export interface LoginRequest {
+  email: string;
   password: string;
 }

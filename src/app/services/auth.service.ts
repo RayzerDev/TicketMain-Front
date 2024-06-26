@@ -1,7 +1,7 @@
 import {Injectable} from '@angular/core';
 import {HttpClient, HttpHeaders} from "@angular/common/http";
 import {BehaviorSubject, catchError, map, Observable, shareReplay, throwError} from "rxjs";
-import {ANONYMOUS_USER, LoginRequest, RegisterRequest, User} from "../models/user.model";
+import {ANONYMOUS_CLIENT, ANONYMOUS_USER, Client, LoginRequest, User} from "../models/user.model";
 import {Router} from "@angular/router";
 import {environment} from "../../environments/environment";
 
@@ -16,21 +16,24 @@ const httpOptions = {
   providedIn: 'root'
 })
 export class AuthService {
+
   private userSubject: BehaviorSubject<User> = new BehaviorSubject<User>(ANONYMOUS_USER);
   public user$: Observable<User> = this.userSubject.asObservable();
+  public clientSubject: BehaviorSubject<Client> = new BehaviorSubject<Client>(ANONYMOUS_CLIENT);
+  public client$: Observable<Client> = this.clientSubject.asObservable();
 
   isLoggedIn$: Observable<boolean> = this.user$.pipe(map(user => user.id !== ANONYMOUS_USER.id));
-  isLoggedOut$: Observable<boolean> = this.isLoggedIn$.pipe(map(isLoggedIn => !isLoggedIn));
+  isClient$: Observable<boolean> = this.client$.pipe(map(client => client.id !== ANONYMOUS_CLIENT.id));
 
   constructor(private http: HttpClient,
-              private router: Router) {}
+              protected router: Router) {}
 
   login(credential: LoginRequest): Observable<User> {
     console.log(credential);
     return this.http.post<any>(`${environment.apiUrl}/api/login`, credential, httpOptions)
       .pipe(
         map(rep => {
-          const user = {...rep.user, jwtToken: rep.authorisation.token};
+          const user = {...rep.data.user, jwtToken: rep.authorisation.token};
           this.userSubject.next(user);
           console.log(this.userValue)
           return user;
@@ -43,12 +46,12 @@ export class AuthService {
       );
   }
 
-  register(request: RegisterRequest): Observable<User> {
+  register(request: Client): Observable<User> {
     console.log(request);
     return this.http.post<any>(`${environment.apiUrl}/api/register`, request, httpOptions)
       .pipe(
         map(rep => {
-          const user = {...rep.client, jwtToken: rep.authorisation.token};
+          const user = {...rep.data.user, jwtToken: rep.autorisation.token};
           this.userSubject.next(user);
           console.log(this.userValue);
           return user;
@@ -71,11 +74,39 @@ export class AuthService {
     this.router.navigate(['/']);
   }
 
-  me(): Observable<User> {
+  me(): Observable<Client> {
+    console.log("me");
     return this.http.get<any>(`${environment.apiUrl}/api/me`, httpOptions)
       .pipe(
-        map(rep => rep.user),
-        catchError(err => throwError(err))
+        map(rep => {
+          const client = {...rep.data.client};
+          this.clientSubject.next(client);
+          console.log("client value", this.clientValue);
+          return client;
+        }),
+        shareReplay(),
+        catchError(err => {
+          console.log(err);
+          this.clientSubject.next(ANONYMOUS_CLIENT);
+          throw new Error(`me result : ${err}`)
+        })
+      );
+  }
+
+  updateClient(request: Client): Observable<Client> {
+    return this.http.put<any>(`${environment.apiUrl}/api/me`, request, httpOptions)
+      .pipe(
+        map(rep => {
+          const client = {...rep.data.client};
+          this.clientSubject.next(client);
+          console.log("client value", this.clientValue);
+          return client;
+        }),
+        shareReplay(),
+        catchError(err => {
+          console.error('Error updating client', err);
+          throw err;
+        })
       );
   }
 
@@ -96,5 +127,9 @@ export class AuthService {
 
   get userValue(): User {
     return this.userSubject.value;
+  }
+
+  get clientValue(): Client {
+    return this.clientSubject.value;
   }
 }

@@ -4,7 +4,7 @@
     <div class="flex flex-row gap-3">
       @if (authService.isLoggedIn$ | async) {
         <button (click)="authService.logout()">Se déconnecter</button>
-        <button (click)="print()">{{user.name}}</button>
+        <button (click)="router.navigateByUrl('/profil')">{{user.name}}</button>
       } @else {
         <button [routerLink]="'/login'">Connexion</button>
         <button [routerLink]="'/register'">S'enregistrer</button>
@@ -12,7 +12,7 @@
 
     </div>
   </header>
-  <main class="flex flex-grow justify-center p-6">
+  <main class="p-6 m-auto w-1/2">
     <router-outlet></router-outlet>
     <div class="flex flex-wrap"></div>
   </main>

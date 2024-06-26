@@ -23,15 +23,11 @@ export class AppComponent implements OnInit {
   private userSubscription: Subscription = new Subscription();
 
   constructor(protected authService: AuthService,
-              private router: Router) {}
+              protected router: Router) {}
 
   ngOnInit() {
     this.userSubscription = this.authService.user$.subscribe(user => {
       this.user = user;
     });
-  }
-
-  print() {
-    console.log(this.user);
   }
 }
