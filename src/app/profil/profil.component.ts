@@ -22,6 +22,7 @@ export class ProfilComponent implements OnInit {
 
   constructor(protected authService: AuthService) {
     this.authService.me();
+    console.log(this.client)
   }
 
   ngOnInit() {

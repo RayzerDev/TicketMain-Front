@@ -23,7 +23,7 @@ export class AuthService {
   public client$: Observable<Client> = this.clientSubject.asObservable();
 
   isLoggedIn$: Observable<boolean> = this.user$.pipe(map(user => user.id !== ANONYMOUS_USER.id));
-  isClient$: Observable<boolean> = this.client$.pipe(map(client => client.id !== ANONYMOUS_CLIENT.id));
+  isClient$: Observable<boolean> = this.user$.pipe(map(user  => user.id !== ANONYMOUS_USER.id && user.role !== 'ADMIN' && user.role !== 'GESTIONNAIRE'));
 
   constructor(private http: HttpClient,
               protected router: Router) {}
@@ -51,7 +51,7 @@ export class AuthService {
     return this.http.post<any>(`${environment.apiUrl}/api/register`, request, httpOptions)
       .pipe(
         map(rep => {
-          const user = {...rep.data.user, jwtToken: rep.autorisation.token};
+          const user = {...rep.data.user, jwtToken: rep.authorisation.token};
           this.userSubject.next(user);
           console.log(this.userValue);
           return user;
