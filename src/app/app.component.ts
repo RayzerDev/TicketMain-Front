@@ -26,6 +26,7 @@ export class AppComponent implements OnInit {
               protected router: Router) {}
 
   ngOnInit() {
+    this.authService.loadUserFromLocalStorage();
     this.userSubscription = this.authService.user$.subscribe(user => {
       this.user = user;
     });
