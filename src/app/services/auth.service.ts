@@ -1,6 +1,6 @@
 import {Injectable} from '@angular/core';
 import {HttpClient, HttpHeaders} from "@angular/common/http";
-import {BehaviorSubject, catchError, map, Observable, shareReplay, throwError} from "rxjs";
+import {BehaviorSubject, catchError, map, Observable, shareReplay} from "rxjs";
 import {ANONYMOUS_CLIENT, ANONYMOUS_USER, Client, LoginRequest, User} from "../models/user.model";
 import {Router} from "@angular/router";
 import {environment} from "../../environments/environment";
@@ -36,6 +36,7 @@ export class AuthService {
           const user = {...rep.data.user, jwtToken: rep.authorisation.token};
           this.userSubject.next(user);
           console.log(this.userValue)
+          this.storeUser(user);
           return user;
         }),
         shareReplay(),
@@ -54,6 +55,7 @@ export class AuthService {
           const user = {...rep.data.user, jwtToken: rep.authorisation.token};
           this.userSubject.next(user);
           console.log(this.userValue);
+          this.storeUser(user);
           return user;
         }),
         shareReplay(),
@@ -71,6 +73,7 @@ export class AuthService {
       .pipe()
       .subscribe();
     this.userSubject.next(ANONYMOUS_USER);
+    this.deleteUser();
     this.router.navigate(['/']);
   }
 
@@ -86,9 +89,9 @@ export class AuthService {
         }),
         shareReplay(),
         catchError(err => {
-          console.log(err);
+          console.log(err); // Log the error object to the console
           this.clientSubject.next(ANONYMOUS_CLIENT);
-          throw new Error(`me result : ${err}`)
+          throw new Error(`me result : ${err.message || JSON.stringify(err)}`) // Include the error message or stringify the error object in the thrown error
         })
       );
   }
@@ -131,5 +134,28 @@ export class AuthService {
 
   get clientValue(): Client {
     return this.clientSubject.value;
+  }
+
+  storeUser(user: User): void {
+    localStorage.setItem('user', JSON.stringify(user));
+  }
+
+  deleteUser(): void {
+    localStorage.removeItem('user');
+  }
+
+  loadUserFromLocalStorage(): void {
+    if (typeof localStorage !== 'undefined') {
+      const userItem = localStorage.getItem('user');
+      if (userItem !== null) {
+        const user: User = JSON.parse(userItem);
+        if (user) {
+          this.userSubject.next(user);
+          if (user.id !== ANONYMOUS_USER.id) {
+            this.me().subscribe();
+          }
+        }
+      }
+    }
   }
 }
