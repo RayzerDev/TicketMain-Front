@@ -31,7 +31,6 @@ export class AuthService {
               protected router: Router) {}
 
   login(credential: LoginRequest): Observable<User> {
-    console.log(credential);
     return this.http.post<any>(`${environment.apiUrl}/api/login`, credential, httpOptions)
       .pipe(
         map(rep => {
@@ -44,13 +43,12 @@ export class AuthService {
         shareReplay(),
         catchError(err => {
           this.userSubject.next(ANONYMOUS_USER);
-          throw new Error(`login result : ${err}`)
+          throw err;
         })
       );
   }
 
   register(request: Client): Observable<User> {
-    console.log(request);
     return this.http.post<any>(`${environment.apiUrl}/api/register`, request, httpOptions)
       .pipe(
         map(rep => {
@@ -62,15 +60,13 @@ export class AuthService {
         }),
         shareReplay(),
         catchError(err => {
-          console.log(err);
           this.userSubject.next(ANONYMOUS_USER);
-          throw new Error(`register result : ${err}`)
+          throw err;
         })
       );
   }
 
   logout(): void {
-    console.log("logout");
     this.http.post<any>(`${environment.apiUrl}/api/logout`, {}, httpOptions)
       .pipe()
       .subscribe();
@@ -80,7 +76,6 @@ export class AuthService {
   }
 
   me(): Observable<Client> {
-    console.log("me");
     return this.http.get<any>(`${environment.apiUrl}/api/me`, httpOptions)
       .pipe(
         map(rep => {
