@@ -94,20 +94,22 @@
           }
 
           <h3 class="text-md font-bold mb-2 text-blue-600">Créer un prix</h3>
-          <form (ngSubmit)="ajoutePrix(categoriePrix, nombrePrix, valeurPrix)" id="ajouterPrix" class="flex flex-col gap-6">
-            <label>
-              Catégorie:
-              <input type="text" [(ngModel)]="categoriePrix" name="categorie" class="px-2 py-1 border rounded">
-            </label>
-            <label>
-              Nombre:
-              <input type="number" [(ngModel)]="nombrePrix" name="nombre" class="px-2 py-1 border rounded">
-            </label>
-            <label>
-              Valeur:
-              <input type="number" [(ngModel)]="valeurPrix" name="valeur" class="px-2 py-1 border rounded">
-            </label>
-            <input type="submit" value="Ajouter" form="ajouterPrix" class="border rounded-lg p-4">
+          <form (ngSubmit)="ajoutePrix(categoriePrix, nombrePrix, valeurPrix)" id="ajouterPrix" >
+            <div class="flex flex-col gap-6">
+              <label>
+                Catégorie:
+                <input type="text" [(ngModel)]="categoriePrix" name="categorie" class="px-2 py-1 border rounded">
+              </label>
+              <label>
+                Nombre:
+                <input type="number" [(ngModel)]="nombrePrix" name="nombre" class="px-2 py-1 border rounded">
+              </label>
+              <label>
+                Valeur:
+                <input type="number" [(ngModel)]="valeurPrix" name="valeur" class="px-2 py-1 border rounded">
+              </label>
+            </div>
+            <input type="submit" value="Ajouter" form="ajouterPrix" class="border rounded-lg p-2 my-2">
           </form>
           <input type="submit" form="mainForm" value="Enregistrer modifications" class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">
         </form>
