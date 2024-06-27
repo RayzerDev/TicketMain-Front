@@ -77,10 +77,12 @@ export class EvenementService {
 
   fetchEvenement(id: number): Observable<Evenement> {
     console.log('fetchEvenement');
-    return this.http.get<any>(`${environment.apiUrl}/api/evenements/${id}`, httpOptions)
+    return this.http.get<any>(`${environment.apiUrl}/api/evenements/` + id, httpOptions)
       .pipe(
         map(rep => {
+          console.log("dans fetchEvenement")
           const evenement = rep.data as Evenement;
+          console.log(rep)
           this.evenementSeulSubject.next(evenement);
           return evenement;
         }),

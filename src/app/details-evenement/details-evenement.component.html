@@ -1,1 +1,49 @@
-<p>details-evenement works!</p>
+<div>
+  <h1>{{evenement.titre}}</h1>
+  <div>
+    <p>{{evenement.type}}</p>
+    <p>{{evenement.date_event}}</p>
+    <p>{{evenement.lieu.nom}} - {{evenement.lieu.adresse}} {{evenement.lieu.ville}}</p>
+    <p>{{evenement.lieu.lat}} {{evenement.lieu.long}}</p>
+    <p>{{evenement.description}}</p>
+  </div>
+  <div>
+    @if (evenement.artistes.length > 0) {
+      <h2>Artistes:</h2>
+      @for (artiste of evenement.artistes; track artiste) {
+        <p>{{artiste.nom}}</p>
+      }
+    }
+  </div>
+  <div>
+    @if (evenement.prix.length > 0) {
+      <h2>Prix:</h2>
+      @for (prix of evenement.prix; track prix) {
+        <div>
+          <p>{{prix.categorie}}</p>
+          <p>Valeur : {{prix.valeur}}</p>
+          <p>Nombre : {{prix.nombre}}</p>
+        </div>
+      }
+    }
+  </div>
+
+  @if (authService.isGestionnaire$) {
+    @if(isModifOpen) {
+      <button (click)="closeModif()">Annuler</button>
+
+      <div id="infosPrincipales">
+
+      </div>
+
+      <div id="artistes">
+      </div>
+
+      <div id="prix">
+      </div>
+
+    } @else {
+      <button (click)="openModif()">Modifier</button>
+    }
+  }
+</div>

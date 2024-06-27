@@ -9,7 +9,7 @@ export interface Evenement {
   date_event: string;
   lieu: Lieu;
   artistes: Artiste[];
-  prix: Prix;
+  prix: Prix[];
 }
 
 export const ANONYMOUS_EVENEMENT: Evenement = {
@@ -20,7 +20,7 @@ export const ANONYMOUS_EVENEMENT: Evenement = {
   date_event: '',
   lieu: ANONYMOUS_LIEU,
   artistes: [],
-  prix: ANONYMOUS_PRIX
+  prix: [ANONYMOUS_PRIX]
 }
 
 export const TYPES_EVENEMENT = [
