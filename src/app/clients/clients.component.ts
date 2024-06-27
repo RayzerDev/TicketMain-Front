@@ -54,19 +54,18 @@ export class ClientsComponent {
   @ViewChild(MatSort) sort: MatSort | null = null;
   @ViewChild(MatPaginator) paginator: MatPaginator | null = null;
 
-  clients$: Observable<ClientGestionnaire[]>;
+  clientGestionnaire$: Observable<ClientGestionnaire[]>;
   originalData: ClientGestionnaire[] = [];
-  selectedClient: any = null;
   lesColonnes = ['id', 'nom', 'prenom', 'role', 'adresse', 'code_postal', 'ville', 'details']
   search: string = "";
   dataSource: MatTableDataSource<ClientGestionnaire> = new MatTableDataSource();
 
   constructor(private authService: AuthService, private router: Router, private clientService: ClientService) {
-    this.clients$ = this.clientService.getApiClients();
-    this.clients$.subscribe(clients => {
-      this.dataSource.data = clients;
+    this.clientGestionnaire$ = this.clientService.getApiClients();
+    this.clientGestionnaire$.subscribe(clientGestionnaire => {
+      this.dataSource.data = clientGestionnaire;
       this.dataSource.sort = this.sort;
-      this.originalData = clients;
+      this.originalData = clientGestionnaire;
     });
   }
 
@@ -82,16 +81,10 @@ export class ClientsComponent {
     this.dataSource.paginator = this.paginator;
   }
 
-  selectClient(client: any): void {
-    this.selectedClient = client;
-  }
-
-  updateClient(client: any): void {
-  }
-
   filtreClients() {
     let data = this.originalData;
-    this.dataSource.data = data.filter(client => client.client.nom && client.client.nom.includes(this.search));
+    this.dataSource.data = data.filter(client =>
+      client.client.nom && client.client.nom.toLowerCase().includes(this.search.toLowerCase()));
   }
 
   sortChange($event: Sort) {
@@ -101,15 +94,20 @@ export class ClientsComponent {
       return;
     }
 
-    this.dataSource.data = data.sort((a:ClientGestionnaire, b:ClientGestionnaire) => {
+    this.dataSource.data = data.sort((a: ClientGestionnaire, b: ClientGestionnaire) => {
       const isAsc = $event.direction === 'asc';
       if ($event.direction == "") return compare(a.client.id, b.client.id, true);
       switch ($event.active) {
-        case 'nom': return compare(a.client.nom, b.client.nom, isAsc);
-        case 'ville': return compare(a.client.ville, b.client.ville, isAsc);
-        case 'role': return compare(a.user.role, b.user.role, isAsc);
-        case 'id': return compare(a.client.id, b.client.id, isAsc);
-        default: return compare(a.client.id, b.client.id, isAsc);
+        case 'nom':
+          return compare(a.client.nom, b.client.nom, isAsc);
+        case 'ville':
+          return compare(a.client.ville, b.client.ville, isAsc);
+        case 'role':
+          return compare(a.user.role, b.user.role, isAsc);
+        case 'id':
+          return compare(a.client.id, b.client.id, isAsc);
+        default:
+          return compare(a.client.id, b.client.id, isAsc);
       }
     });
 

@@ -1,0 +1,36 @@
+@if (loading){
+  <mat-spinner class="m-auto"></mat-spinner>
+} @else {
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>
+        <h4>{{clientGestionnaire.client.nom}} {{clientGestionnaire.client.prenom}}</h4>
+      </mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div *ngIf="clientGestionnaire.client.id != 0">
+        <p><strong>Id:</strong> {{clientGestionnaire.client.id}}</p>
+        <p><strong>Nom:</strong> {{clientGestionnaire.client.nom}}</p>
+        <p><strong>Prénom:</strong> {{clientGestionnaire.client.prenom}}</p>
+        <p><strong>Adresse:</strong> {{clientGestionnaire.client.adresse}}</p>
+        <p><strong>Code Postal:</strong> {{clientGestionnaire.client.code_postal}}</p>
+        <p><strong>Ville:</strong> {{clientGestionnaire.client.ville}}</p>
+        <p><strong>Rôle:</strong> {{clientGestionnaire.user.role}}</p>
+        <p><strong>Reservations:</strong></p>
+        @if (clientGestionnaire.client.reservations.length > 0) {
+          <ul>
+            <li *ngFor="let reservation of clientGestionnaire.client.reservations">
+              {{reservation.statut}} - {{reservation.date_res}}
+            </li>
+          </ul>
+        } @else {
+          <p>Aucune réservation</p>
+        }
+      </div>
+    </mat-card-content>
+    <mat-card-actions>
+      <button class="m-2" mat-raised-button color="primary" (click)="goBack()">Retour</button>
+      <button class="m-2" mat-raised-button color="primary" (click)="modifier()">Modifier</button>
+    </mat-card-actions>
+  </mat-card>
+}
