@@ -25,7 +25,7 @@ export class AuthService {
 
   isLoggedIn$: Observable<boolean> = this.user$.pipe(map(user => user.id !== ANONYMOUS_USER.id));
   isClient$: Observable<boolean> = this.user$.pipe(map(user  => user.id !== ANONYMOUS_USER.id && user.role !== 'ADMIN' && user.role !== 'GESTIONNAIRE'));
-  isGestionnaire$: Observable<boolean> = this.user$.pipe(map(user  => user.id !== ANONYMOUS_USER.id && user.role == 'ADMIN' || user.role == 'GESTIONNAIRE'));
+  isGestionnaire$: Observable<boolean> = this.user$.pipe(map(user  => user.id !== ANONYMOUS_USER.id && (user.role == 'ADMIN' || user.role == 'GESTIONNAIRE')));
 
   constructor(private http: HttpClient,
               protected router: Router) {}

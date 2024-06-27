@@ -25,7 +25,7 @@ export class ProfilComponent implements OnInit {
 
   ngOnInit() {
     this.authService.user$
-      .pipe(filter(user => user && user.id !== ANONYMOUS_USER.id)) // Only subscribe when user is not anonymous
+      .pipe(filter(user => user && user.id !== ANONYMOUS_USER.id))
       .subscribe(user => {
         this.user = user;
         this.authService.me().subscribe((client: Client) => {
