@@ -10,6 +10,7 @@ import {ClientsComponent} from "./clients/clients.component";
 import {DetailsClientComponent} from "./details-client/details-client.component";
 import {EvenementsComponent} from "./evenements/evenements.component";
 import {DetailsEvenementComponent} from "./details-evenement/details-evenement.component";
+import {ReserverComponent} from "./reserver/reserver.component";
 
 export const routes: Routes = [
   {path: '', redirectTo: 'accueil', pathMatch: 'full'},
@@ -22,7 +23,7 @@ export const routes: Routes = [
   {path: 'aPropos', component: AproposComponent},
   {path: 'evenements', component: EvenementsComponent},
   {path: 'evenements/:id', component: DetailsEvenementComponent},
-  {path: '**', component: NotFoundComponent},
   {path: 'clients/:id', component: DetailsClientComponent},
+  {path: 'reserver/:id', component: ReserverComponent},
   {path: '**', component: NotFoundComponent},
 ];

@@ -64,4 +64,8 @@ export class DetailsEvenementComponent implements OnInit {
     this.closeModif()
   }
 
+  reserverEvenement(): void {
+    this.router.navigateByUrl('/reserver/' + this.id);
+  }
+
 }
