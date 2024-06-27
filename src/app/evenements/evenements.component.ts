@@ -12,6 +12,7 @@ import {ANONYMOUS_USER} from "../models/user.model";
 import {FormsModule} from "@angular/forms";
 import {MatDialog} from "@angular/material/dialog";
 import {SupprEvenementModalComponent} from "../suppr-evenement-modal/suppr-evenement-modal.component";
+import {MatProgressSpinner} from "@angular/material/progress-spinner";
 
 @Component({
   selector: 'app-evenements',
@@ -23,13 +24,14 @@ import {SupprEvenementModalComponent} from "../suppr-evenement-modal/suppr-evene
     MatCardActions,
     MatButton,
     MatIconModule,
-    FormsModule
+    FormsModule,
+    MatProgressSpinner
   ],
   templateUrl: './evenements.component.html',
   styleUrl: './evenements.component.css'
 })
 export class EvenementsComponent implements OnInit {
-
+  loading: boolean = true;
   evenements: Evenement[] = this.evenementService.evenementsValue;
   private evenementsSubscription: Subscription = new Subscription();
 
@@ -42,7 +44,8 @@ export class EvenementsComponent implements OnInit {
   constructor(protected evenementService: EvenementService,
               protected authService: AuthService,
               protected router: Router,
-              public dialog: MatDialog) {}
+              public dialog: MatDialog) {
+  }
 
   ngOnInit(): void {
     this.authService.loadUserFromLocalStorage();
@@ -57,6 +60,7 @@ export class EvenementsComponent implements OnInit {
         });
       });
   }
+
   supprimeEvenement(id: number): void {
     this.evenementService.supprimerEvenement(id).subscribe(() => {
       this.evenements = this.evenements.filter(evenement => evenement.id !== id);
@@ -66,7 +70,7 @@ export class EvenementsComponent implements OnInit {
   confirmeSupprime(id: number): void {
     const dialogRef = this.dialog.open(SupprEvenementModalComponent, {
       width: '250px',
-      data: { id }
+      data: {id}
     });
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
@@ -79,6 +83,7 @@ export class EvenementsComponent implements OnInit {
   fetchEvenements(): void {
     this.evenementService.fetchEvenements(this.selectedType, this.selectedLieu).subscribe(evenements => {
       this.evenements = evenements;
+      this.loading = false;
     });
   }
 }

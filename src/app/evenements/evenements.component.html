@@ -22,10 +22,15 @@
       </select>
     </div>
 
-    <button (click)="fetchEvenements()" class="p-2 bg-blue-500 text-white rounded-md hover:bg-blue-600">Appliquer filtres</button>
+    <button (click)="fetchEvenements()" class="p-2 bg-blue-500 text-white rounded-md hover:bg-blue-600">Appliquer
+      filtres
+    </button>
   </div>
 
-  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+  @if (loading) {
+    <mat-spinner class="m-auto"></mat-spinner>
+  } @else {
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
       @for (evenement of evenements; track evenement) {
         <mat-card class=" p-2">
           <mat-card-header>
@@ -41,9 +46,9 @@
                 <p>{{ evenement.lieu.adresse }} - {{ evenement.lieu.ville }}</p>
               </div>
 
-              @if(evenement.artistes.length > 0) {
+              @if (evenement.artistes.length > 0) {
                 <h2 class="font-xl font-bold">Artistes:</h2>
-                @for(artiste of evenement.artistes; track artiste) {
+                @for (artiste of evenement.artistes; track artiste) {
                   <p>{{ artiste.nom }}</p>
                 }
               }
@@ -55,14 +60,14 @@
                 <mat-icon class="content-center">visibility</mat-icon>
               </div>
             </button>
-            @if(authService.userValue.role === "ADMIN" || authService.userValue.role === "GESTIONNAIRE") {
+            @if (authService.userValue.role === "ADMIN" || authService.userValue.role === "GESTIONNAIRE") {
               <button mat-flat-button (click)="router.navigateByUrl('/evenement/' + evenement.id + '?edit=true')">
                 <div class="self-center">
                   <mat-icon>edit</mat-icon>
                 </div>
               </button>
             }
-            @if(authService.userValue.role === "ADMIN") {
+            @if (authService.userValue.role === "ADMIN") {
               <button mat-flat-button (click)="confirmeSupprime(evenement.id)">
                 <div class="self-center">
                   <mat-icon>delete</mat-icon>
@@ -73,4 +78,5 @@
         </mat-card>
       }
     </div>
+  }
 </div>
