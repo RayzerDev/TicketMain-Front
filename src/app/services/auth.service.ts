@@ -20,6 +20,7 @@ export class AuthService {
   private userSubject: BehaviorSubject<User> = new BehaviorSubject<User>(ANONYMOUS_USER);
   public user$: Observable<User> = this.userSubject.asObservable();
   public clientSubject: BehaviorSubject<Client> = new BehaviorSubject<Client>(ANONYMOUS_CLIENT);
+  tokenLoaded$: Observable<boolean> = this.user$.pipe(map(user => !!user.jwtToken));
   public client$: Observable<Client> = this.clientSubject.asObservable();
 
   isLoggedIn$: Observable<boolean> = this.user$.pipe(map(user => user.id !== ANONYMOUS_USER.id));

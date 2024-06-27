@@ -1,3 +1,5 @@
+import {Reservation} from "./reservation.model";
+
 export interface User {
   id: number;
   name: string;
@@ -27,6 +29,7 @@ export interface Client {
   adresse: string;
   ville: string;
   code_postal: string;
+  reservations: Reservation[];
 }
 
 export const ANONYMOUS_CLIENT: Client = {
@@ -36,6 +39,7 @@ export const ANONYMOUS_CLIENT: Client = {
   adresse: '',
   ville: '',
   code_postal: '',
+  reservations: []
 }
 
 export interface ClientGestionnaire {
