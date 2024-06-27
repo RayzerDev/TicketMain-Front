@@ -13,6 +13,7 @@ import {FormsModule} from "@angular/forms";
 import {MatDialog} from "@angular/material/dialog";
 import {SupprEvenementModalComponent} from "../suppr-evenement-modal/suppr-evenement-modal.component";
 import {MatProgressSpinner} from "@angular/material/progress-spinner";
+import {MatChip} from "@angular/material/chips";
 
 @Component({
   selector: 'app-evenements',
@@ -25,7 +26,8 @@ import {MatProgressSpinner} from "@angular/material/progress-spinner";
     MatButton,
     MatIconModule,
     FormsModule,
-    MatProgressSpinner
+    MatProgressSpinner,
+    MatChip
   ],
   templateUrl: './evenements.component.html',
   styleUrl: './evenements.component.css'
