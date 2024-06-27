@@ -22,7 +22,6 @@ export const routes: Routes = [
   {path: 'aPropos', component: AproposComponent},
   {path: 'evenements', component: EvenementsComponent},
   {path: 'evenements/:id', component: DetailsEvenementComponent},
-  {path: '**', component: NotFoundComponent},
   {path: 'clients/:id', component: DetailsClientComponent},
   {path: '**', component: NotFoundComponent},
 ];

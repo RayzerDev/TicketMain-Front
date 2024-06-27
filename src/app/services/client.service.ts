@@ -60,4 +60,40 @@ export class ClientService {
       })
     );
   }
+
+  updateClient(request: ClientGestionnaire): Observable<ClientGestionnaire> {
+    const transformedRequest = this.transformRequest(request);
+    console.log(transformedRequest)
+    return this.http.put<any>(`${environment.apiUrl}/api/clients/${request.client.id}`, transformedRequest, httpOptions)
+      .pipe(
+        map(res => res.data),
+        shareReplay(),
+        catchError(err => {
+          console.error('Error updating client', err);
+          throw err;
+        })
+      );
+  }
+
+  transformRequest(request: ClientGestionnaire) {
+    let transformedRequest = {
+      prenom: request.client.prenom,
+      nom: request.client.nom,
+      adresse: request.client.adresse,
+      code_postal: request.client.code_postal,
+      ville: request.client.ville,
+      email: request.user.email,
+      role: request.user.role,
+      name: request.user.name
+    };
+
+    if (request.user.password && request.user.password.trim() !== '') {
+      const add = {
+        password: request.user.password
+      }
+      transformedRequest = {...transformedRequest, ...add};
+    }
+
+    return transformedRequest;
+  }
 }
