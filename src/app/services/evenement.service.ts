@@ -23,6 +23,9 @@ export class EvenementService {
   private lieuxSubject: BehaviorSubject<Lieu[]> = new BehaviorSubject<Lieu[]>([]);
   public lieux$: Observable<Lieu[]> = this.lieuxSubject.asObservable();
 
+  private evenementSeulSubject: BehaviorSubject<Evenement> = new BehaviorSubject<Evenement>(ANONYMOUS_EVENEMENT);
+  public evenementSeul$: Observable<Evenement> = this.evenementSeulSubject.asObservable();
+
   constructor(private http: HttpClient,
               protected router: Router) {}
 
@@ -72,6 +75,24 @@ export class EvenementService {
       );
   }
 
+  fetchEvenement(id: number): Observable<Evenement> {
+    console.log('fetchEvenement');
+    return this.http.get<any>(`${environment.apiUrl}/api/evenements/${id}`, httpOptions)
+      .pipe(
+        map(rep => {
+          const evenement = rep.data as Evenement;
+          this.evenementSeulSubject.next(evenement);
+          return evenement;
+        }),
+        shareReplay(),
+        catchError(err => {
+          console.log(err);
+          this.evenementSeulSubject.next(ANONYMOUS_EVENEMENT);
+          throw new Error(`fetchEvenement result : ${err}`)
+        })
+      );
+  }
+
   supprimerEvenement(id: number): Observable<any> {
     console.log('supprimerEvenement');
     return this.http.delete<any>(`${environment.apiUrl}/api/evenements/${id}`, httpOptions)
@@ -89,6 +110,10 @@ export class EvenementService {
 
   get evenementsValue(): Evenement[] {
     return this.evenementsSubject.value;
+  }
+
+  get evenementSeulValue(): Evenement {
+    return this.evenementSeulSubject.value;
   }
 
   get lieuxValue(): Lieu[] {

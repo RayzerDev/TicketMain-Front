@@ -56,14 +56,14 @@
               </div>
             </button>
             @if(authService.userValue.role === "ADMIN" || authService.userValue.role === "GESTIONNAIRE") {
-              <button mat-flat-button (click)="router.navigateByUrl('/evenement/' + evenement.id + '/edit')">
+              <button mat-flat-button (click)="router.navigateByUrl('/evenement/' + evenement.id + '?edit=true')">
                 <div class="self-center">
                   <mat-icon>edit</mat-icon>
                 </div>
               </button>
             }
             @if(authService.userValue.role === "ADMIN") {
-              <button mat-flat-button (click)="supprimeEvenement(evenement.id)">
+              <button mat-flat-button (click)="confirmeSupprime(evenement.id)">
                 <div class="self-center">
                   <mat-icon>delete</mat-icon>
                 </div>

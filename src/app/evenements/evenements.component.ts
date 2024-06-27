@@ -10,6 +10,8 @@ import {MatIconModule} from "@angular/material/icon";
 import {Lieu} from "../models/lieu.model";
 import {ANONYMOUS_USER} from "../models/user.model";
 import {FormsModule} from "@angular/forms";
+import {MatDialog} from "@angular/material/dialog";
+import {SupprEvenementModalComponent} from "../suppr-evenement-modal/suppr-evenement-modal.component";
 
 @Component({
   selector: 'app-evenements',
@@ -39,7 +41,8 @@ export class EvenementsComponent implements OnInit {
 
   constructor(protected evenementService: EvenementService,
               protected authService: AuthService,
-              protected router: Router) {}
+              protected router: Router,
+              public dialog: MatDialog) {}
 
   ngOnInit(): void {
     this.authService.loadUserFromLocalStorage();
@@ -57,6 +60,19 @@ export class EvenementsComponent implements OnInit {
   supprimeEvenement(id: number): void {
     this.evenementService.supprimerEvenement(id).subscribe(() => {
       this.evenements = this.evenements.filter(evenement => evenement.id !== id);
+    });
+  }
+
+  confirmeSupprime(id: number): void {
+    const dialogRef = this.dialog.open(SupprEvenementModalComponent, {
+      width: '250px',
+      data: { id }
+    });
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.supprimeEvenement(id);
+        console.log(id)
+      }
     });
   }
 
