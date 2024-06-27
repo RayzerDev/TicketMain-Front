@@ -10,13 +10,17 @@ import {FormsModule} from "@angular/forms";
 import {Artiste} from "../models/artiste.model";
 import {Prix} from "../models/prix.model";
 import {ArtisteService} from "../services/artiste.service";
+import {MatIcon} from "@angular/material/icon";
+import {SupprEvenementModalComponent} from "../suppr-evenement-modal/suppr-evenement-modal.component";
+import {MatDialog} from "@angular/material/dialog";
 
 @Component({
   selector: 'app-details-evenement',
   standalone: true,
   imports: [
     MatButton,
-    FormsModule
+    FormsModule,
+    MatIcon
   ],
   templateUrl: './details-evenement.component.html',
   styleUrl: './details-evenement.component.css'
@@ -42,7 +46,8 @@ export class DetailsEvenementComponent implements OnInit {
               protected authService: AuthService,
               protected artistesService: ArtisteService,
               protected router: Router,
-              private route: ActivatedRoute) {}
+              private route: ActivatedRoute,
+              public dialog: MatDialog) {}
 
   ngOnInit(): void {
     this.route.paramMap.subscribe(params => {
@@ -140,5 +145,24 @@ export class DetailsEvenementComponent implements OnInit {
 
   supprimePrix(categorie: string) {
     this.formEvenement.prix = this.formEvenement.prix.filter(prix => prix.categorie !== categorie);
+  }
+
+  supprimeEvenement(id: number): void {
+    this.evenementService.supprimerEvenement(id).subscribe(() => {
+      this.router.navigate(['/evenements']);
+    });
+  }
+
+  confirmeSupprime(id: number): void {
+    const dialogRef = this.dialog.open(SupprEvenementModalComponent, {
+      width: '250px',
+      data: {id}
+    });
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.supprimeEvenement(id);
+        console.log(id)
+      }
+    });
   }
 }
