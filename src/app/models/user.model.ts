@@ -5,10 +5,12 @@ export interface User {
   name: string;
   email: string;
   role: string;
-  email_verified_at: string;
-  created_at: string;
-  updated_at: string;
-  jwtToken: string;
+  email_verified_at?: string;
+  created_at?: string;
+  updated_at?: string;
+  jwtToken?: string;
+  password?: string;
+  confirmPassword?: string;
 }
 
 export const ANONYMOUS_USER: User = {
