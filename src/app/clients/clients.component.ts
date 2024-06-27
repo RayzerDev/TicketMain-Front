@@ -82,16 +82,10 @@ export class ClientsComponent {
     this.dataSource.paginator = this.paginator;
   }
 
-  selectClient(client: any): void {
-    this.selectedClient = client;
-  }
-
-  updateClient(client: any): void {
-  }
-
   filtreClients() {
     let data = this.originalData;
-    this.dataSource.data = data.filter(client => client.client.nom && client.client.nom.includes(this.search));
+    this.dataSource.data = data.filter(client =>
+      client.client.nom && client.client.nom.toLowerCase().includes(this.search.toLowerCase()));
   }
 
   sortChange($event: Sort) {
