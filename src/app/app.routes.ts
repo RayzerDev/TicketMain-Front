@@ -8,6 +8,8 @@ import {AproposComponent} from "./apropos/apropos.component";
 import {NotFoundComponent} from "./not-found/not-found.component";
 import {ClientsComponent} from "./clients/clients.component";
 import {DetailsClientComponent} from "./details-client/details-client.component";
+import {EvenementsComponent} from "./evenements/evenements.component";
+import {DetailsEvenementComponent} from "./details-evenement/details-evenement.component";
 
 export const routes: Routes = [
   {path: '', redirectTo: 'accueil', pathMatch: 'full'},
@@ -18,6 +20,9 @@ export const routes: Routes = [
   {path: 'clients', component: ClientsComponent },
   {path: 'contact', component: ContactComponent},
   {path: 'aPropos', component: AproposComponent},
+  {path: 'evenements', component: EvenementsComponent},
+  {path: 'evenements/:id', component: DetailsEvenementComponent},
+  {path: '**', component: NotFoundComponent},
   {path: 'clients/:id', component: DetailsClientComponent},
   {path: '**', component: NotFoundComponent},
 ];
