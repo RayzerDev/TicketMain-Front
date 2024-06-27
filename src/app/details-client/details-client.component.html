@@ -1,36 +1,111 @@
-@if (loading){
+@if (loading) {
   <mat-spinner class="m-auto"></mat-spinner>
 } @else {
-  <mat-card>
-    <mat-card-header>
-      <mat-card-title>
-        <h4>{{clientGestionnaire.client.nom}} {{clientGestionnaire.client.prenom}}</h4>
-      </mat-card-title>
-    </mat-card-header>
-    <mat-card-content>
-      <div *ngIf="clientGestionnaire.client.id != 0">
-        <p><strong>Id:</strong> {{clientGestionnaire.client.id}}</p>
-        <p><strong>Nom:</strong> {{clientGestionnaire.client.nom}}</p>
-        <p><strong>Prénom:</strong> {{clientGestionnaire.client.prenom}}</p>
-        <p><strong>Adresse:</strong> {{clientGestionnaire.client.adresse}}</p>
-        <p><strong>Code Postal:</strong> {{clientGestionnaire.client.code_postal}}</p>
-        <p><strong>Ville:</strong> {{clientGestionnaire.client.ville}}</p>
-        <p><strong>Rôle:</strong> {{clientGestionnaire.user.role}}</p>
-        <p><strong>Reservations:</strong></p>
-        @if (clientGestionnaire.client.reservations.length > 0) {
-          <ul>
-            <li *ngFor="let reservation of clientGestionnaire.client.reservations">
-              {{reservation.statut}} - {{reservation.date_res}}
-            </li>
-          </ul>
-        } @else {
-          <p>Aucune réservation</p>
-        }
-      </div>
-    </mat-card-content>
-    <mat-card-actions>
-      <button class="m-2" mat-raised-button color="primary" (click)="goBack()">Retour</button>
-      <button class="m-2" mat-raised-button color="primary" (click)="modifier()">Modifier</button>
-    </mat-card-actions>
-  </mat-card>
+  @if (!this.modifOpen) {
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>
+          <h4>{{ clientGestionnaire.client.nom }} {{ clientGestionnaire.client.prenom }}</h4>
+        </mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div *ngIf="clientGestionnaire.client.id != 0">
+          <p><strong>Id:</strong> {{ clientGestionnaire.client.id }}</p>
+          <p><strong>Nom:</strong> {{ clientGestionnaire.client.nom }}</p>
+          <p><strong>Prénom:</strong> {{ clientGestionnaire.client.prenom }}</p>
+          <p><strong>Adresse:</strong> {{ clientGestionnaire.client.adresse }}</p>
+          <p><strong>Code Postal:</strong> {{ clientGestionnaire.client.code_postal }}</p>
+          <p><strong>Ville:</strong> {{ clientGestionnaire.client.ville }}</p>
+          <p><strong>Rôle:</strong> {{ clientGestionnaire.user.role }}</p>
+          <p><strong>Reservations:</strong></p>
+          @if (clientGestionnaire.client.reservations.length > 0) {
+            <ul>
+              <li *ngFor="let reservation of clientGestionnaire.client.reservations">
+                {{ reservation.statut }} - {{ reservation.date_res }}
+              </li>
+            </ul>
+          } @else {
+            <p>Aucune réservation</p>
+          }
+        </div>
+      </mat-card-content>
+      <mat-card-actions>
+        <button class="m-2" mat-raised-button color="primary" (click)="openModif()">Modifier</button>
+        <button class="m-2" mat-raised-button color="accent" (click)="goBack()">Retour</button>
+      </mat-card-actions>
+    </mat-card>
+  } @else {
+    <form (ngSubmit)="updateClient()">
+      <p class="text-red-500">{{ this.error }}</p>
+      <mat-tab-group>
+        <mat-tab label="Fiche utilisateur">
+          <div class="flex flex-col gap-3 mt-4">
+            <mat-form-field appearance="fill">
+              <mat-label>Username</mat-label>
+              <input matInput [(ngModel)]="formClientGestionnaire.user.name" [ngModelOptions]="{standalone: true}">
+            </mat-form-field>
+
+            <mat-form-field appearance="fill">
+              <mat-label>Email</mat-label>
+              <input matInput type="email" [(ngModel)]="formClientGestionnaire.user.email"
+                     [ngModelOptions]="{standalone: true}">
+            </mat-form-field>
+
+            <mat-form-field appearance="fill">
+              <mat-label>Role</mat-label>
+              <mat-select [(ngModel)]="formClientGestionnaire.user.role" [ngModelOptions]="{standalone: true}">
+                <mat-option value="ACTIF">Actif</mat-option>
+                <mat-option value="NON_ACTIF">Non actif</mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="fill">
+              <mat-label>Mot de passe</mat-label>
+              <input matInput type="password" [(ngModel)]="formClientGestionnaire.user.password" [ngModelOptions]="{standalone: true}">
+            </mat-form-field>
+
+            <mat-form-field appearance="fill">
+              <mat-label>Confirmer le mot de passe</mat-label>
+              <input matInput type="password" [(ngModel)]="confirmPassword" [ngModelOptions]="{standalone: true}">
+            </mat-form-field>
+          </div>
+        </mat-tab>
+
+        <mat-tab label="Fiche client">
+          <div class="flex flex-col gap-3 mt-4">
+            <mat-form-field appearance="fill">
+              <mat-label>Nom</mat-label>
+              <input matInput [(ngModel)]="formClientGestionnaire.client.nom" [ngModelOptions]="{standalone: true}">
+            </mat-form-field>
+
+            <mat-form-field appearance="fill">
+              <mat-label>Prénom</mat-label>
+              <input matInput [(ngModel)]="formClientGestionnaire.client.prenom"
+                     [ngModelOptions]="{standalone: true}">
+            </mat-form-field>
+
+            <mat-form-field appearance="fill">
+              <mat-label>Adresse</mat-label>
+              <input matInput [(ngModel)]="formClientGestionnaire.client.adresse"
+                     [ngModelOptions]="{standalone: true}">
+            </mat-form-field>
+
+            <mat-form-field appearance="fill">
+              <mat-label>Code postal</mat-label>
+              <input matInput [(ngModel)]="formClientGestionnaire.client.code_postal"
+                     [ngModelOptions]="{standalone: true}">
+            </mat-form-field>
+
+            <mat-form-field appearance="fill">
+              <mat-label>Ville</mat-label>
+              <input matInput [(ngModel)]="formClientGestionnaire.client.ville"
+                     [ngModelOptions]="{standalone: true}">
+            </mat-form-field>
+          </div>
+        </mat-tab>
+      </mat-tab-group>
+      <button class="m-2" mat-raised-button color="primary" type="submit">Valider</button>
+      <button class="m-2" mat-raised-button color="accent" (click)="closeModif()">Retour</button>
+    </form>
+  }
 }
