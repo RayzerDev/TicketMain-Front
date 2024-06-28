@@ -9,13 +9,26 @@ import {filter, Subscription} from "rxjs";
 import {ArtisteService} from "../services/artiste.service";
 import {ANONYMOUS_LIEU, Lieu} from "../models/lieu.model";
 import {FormsModule} from "@angular/forms";
+import {MatTab, MatTabGroup} from "@angular/material/tabs";
+import {MatFormField, MatLabel} from "@angular/material/form-field";
+import {MatInput} from "@angular/material/input";
+import {MatOption, MatSelect} from "@angular/material/select";
+import {MatProgressSpinner} from "@angular/material/progress-spinner";
 import {ANONYMOUS_PRIX} from "../models/prix.model";
 
 @Component({
   selector: 'app-creer-evenement',
   standalone: true,
   imports: [
-    FormsModule
+    FormsModule,
+    MatTab,
+    MatTabGroup,
+    MatFormField,
+    MatLabel,
+    MatInput,
+    MatSelect,
+    MatOption,
+    MatProgressSpinner
   ],
   templateUrl: './creer-evenement.component.html',
   styleUrl: './creer-evenement.component.css'
@@ -32,11 +45,13 @@ export class CreerEvenementComponent implements OnInit{
 
   selectedArtists: boolean[] = new Array(this.artistes.length).fill(false);
   selectedLieu: number = -1;
+  loading: boolean = false;
 
   constructor(protected router: Router,
               protected authService: AuthService,
               protected evenementService: EvenementService,
-              protected artistesService: ArtisteService) {}
+              protected artistesService: ArtisteService) {
+  }
 
 
   ngOnInit() {
@@ -73,6 +88,9 @@ export class CreerEvenementComponent implements OnInit{
       artistes: artistes,
       prix: [ANONYMOUS_PRIX]
     };
+
+    console.log('evenement:', evenement);
+    console.log('lieu:', this.selectedLieu);
 
     this.evenementService.creerEvenement(evenement).subscribe(() => {
       this.router.navigate(['/evenements']);
