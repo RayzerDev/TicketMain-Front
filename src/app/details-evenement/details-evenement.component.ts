@@ -13,6 +13,7 @@ import {ArtisteService} from "../services/artiste.service";
 import {MatIcon} from "@angular/material/icon";
 import {SupprEvenementModalComponent} from "../suppr-evenement-modal/suppr-evenement-modal.component";
 import {MatDialog} from "@angular/material/dialog";
+import {MatProgressSpinner} from "@angular/material/progress-spinner";
 
 @Component({
   selector: 'app-details-evenement',
@@ -20,7 +21,8 @@ import {MatDialog} from "@angular/material/dialog";
   imports: [
     MatButton,
     FormsModule,
-    MatIcon
+    MatIcon,
+    MatProgressSpinner
   ],
   templateUrl: './details-evenement.component.html',
   styleUrl: './details-evenement.component.css'
@@ -66,7 +68,6 @@ export class DetailsEvenementComponent implements OnInit {
     this.evenementService.fetchEvenement(this.id).subscribe(evenement => {
       this.evenement = evenement;
       this.formEvenement = {...this.evenement};
-      console.log(this.evenement)
     });
     this.artistesService.fetchArtistes().subscribe(artistes => {
       this.artistes = artistes;
