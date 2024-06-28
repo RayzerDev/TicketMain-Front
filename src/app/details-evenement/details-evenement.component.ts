@@ -14,6 +14,12 @@ import {MatIcon} from "@angular/material/icon";
 import {SupprEvenementModalComponent} from "../suppr-evenement-modal/suppr-evenement-modal.component";
 import {MatDialog} from "@angular/material/dialog";
 import {MatProgressSpinner} from "@angular/material/progress-spinner";
+import {MatFormField, MatHint, MatLabel} from "@angular/material/form-field";
+import {MatInput} from "@angular/material/input";
+import {MatOption} from "@angular/material/autocomplete";
+import {MatSelect} from "@angular/material/select";
+import {MatDatepicker, MatDatepickerInput, MatDatepickerToggle} from "@angular/material/datepicker";
+import {MatTab, MatTabGroup} from "@angular/material/tabs";
 
 @Component({
   selector: 'app-details-evenement',
@@ -22,7 +28,18 @@ import {MatProgressSpinner} from "@angular/material/progress-spinner";
     MatButton,
     FormsModule,
     MatIcon,
-    MatProgressSpinner
+    MatProgressSpinner,
+    MatFormField,
+    MatLabel,
+    MatInput,
+    MatOption,
+    MatSelect,
+    MatDatepickerInput,
+    MatDatepickerToggle,
+    MatDatepicker,
+    MatHint,
+    MatTab,
+    MatTabGroup
   ],
   templateUrl: './details-evenement.component.html',
   styleUrl: './details-evenement.component.css'
