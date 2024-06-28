@@ -20,7 +20,7 @@ export interface EvenementUpdate {
   date_event: string;
   lieu_id: number;
   artistes: [number, number][];
-  prix: { categorie: string, nombre: number, valeur: number }[];
+  prix?: { categorie: string, nombre: number, valeur: number }[];
 }
 
 export const ANONYMOUS_EVENEMENT: Evenement = {

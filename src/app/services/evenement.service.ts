@@ -2,7 +2,12 @@ import { Injectable } from '@angular/core';
 import {HttpClient, HttpHeaders, HttpParams} from "@angular/common/http";
 import {Router} from "@angular/router";
 import {BehaviorSubject, catchError, map, Observable, shareReplay} from "rxjs";
-import {ANONYMOUS_EVENEMENT, Evenement, EvenementUpdate, TYPES_EVENEMENT} from "../models/evenement.model";
+import {
+  ANONYMOUS_EVENEMENT,
+  Evenement,
+  EvenementUpdate,
+  TYPES_EVENEMENT
+} from "../models/evenement.model";
 import {environment} from "../../environments/environment";
 import {Lieu} from "../models/lieu.model";
 
