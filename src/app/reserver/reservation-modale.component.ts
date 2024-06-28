@@ -44,10 +44,8 @@ export class ReservationModaleComponent {
     const form = event.target as HTMLFormElement;
     const quantiteInput = form.elements.namedItem('quantite') as HTMLInputElement;
     const quantite = Number(quantiteInput.value);
-    prixTotal: number = 0;
 
     if (quantite > 0 && quantite <= this.data.prix.places_restantes) {
-      this.prixTotal = quantite * this.data.prix.valeur;
       this.dialogRef.close();
     } else {
       console.log('Quantité invalide');
