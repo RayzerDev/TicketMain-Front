@@ -1,0 +1,26 @@
+.reservation-card {
+  margin: 1em 0;
+  padding: 1em;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+.reservation-card-header {
+  font-weight: bold;
+  margin-bottom: 0.5em;
+}
+
+.reservation-card-content {
+  margin-bottom: 0.5em;
+}
+
+.reservation-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: .5em;
+}
+
+.reservation-card-actions button {
+  margin-left: .5em;
+}

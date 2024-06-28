@@ -1,0 +1,27 @@
+<div class="border-2 border-zinc-950 p-6 rounded-lg text-zinc-950">
+  <div>
+    <h1 class="text-2xl font-bold mb-2">Username : {{user.name}}</h1>
+    <p class="mb-1">Email : {{user.email}}</p>
+    <p class="mb-4">Rôle : {{user.role}}</p>
+  </div>
+
+  @if(authService.isClient$ | async) {
+    <div>
+      <h1 class="text-xl font-semibold mb-1">{{client.nom}} {{client.prenom}}</h1>
+      <p class="mb-4">{{client.adresse}} - {{client.ville}} {{client.code_postal}}</p>
+    </div>
+    @if (!isModifFormOpen) {
+      <button class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded" (click)="openModifForm()">Modifier</button>
+    } @else {
+      <form (ngSubmit)="updateClient()" class="flex flex-col gap-3 mt-4">
+        <input class="border-2 rounded-lg p-2" type="text" [(ngModel)]="formClient.nom" name="nom" placeholder="Nom">
+        <input class="border-2 rounded-lg p-2" type="text" [(ngModel)]="formClient.prenom" name="prenom" placeholder="Prénom">
+        <input class="border-2 rounded-lg p-2" type="text" [(ngModel)]="formClient.adresse" name="adresse" placeholder="Adresse">
+        <input class="border-2 rounded-lg p-2" type="text" [(ngModel)]="formClient.ville" name="ville" placeholder="Ville">
+        <input class="border-2 rounded-lg p-2" type="text" [(ngModel)]="formClient.code_postal" name="code_postal" placeholder="Code postal">
+        <button class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded mt-4" type="submit">Valider</button>
+        <button class="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded mt-4" (click)="closeModifForm()">Retour</button>
+      </form>
+    }
+  }
+</div>

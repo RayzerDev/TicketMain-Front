@@ -1,0 +1,166 @@
+@if (evenement.id == -1) {
+  <mat-spinner class="m-auto"></mat-spinner>
+} @else {
+  <div class="p-6 bg-white rounded shadow flex flex-col gap-6">
+    <h1 class="text-2xl font-bold mb-4 text-center">{{ evenement.titre }}</h1>
+    <div class="flex flex-col gap-6">
+      <p class="text-lg"><span class="font-bold">Type : </span>{{ evenement.type }}</p>
+      <p class="text-lg"><span class="font-bold">Date : </span>{{ evenement.date_event }}</p>
+      <p class="text-lg"><span class="font-bold">Lieu : </span>{{ evenement.lieu.nom }}
+        - {{ evenement.lieu.adresse }} {{ evenement.lieu.ville }}</p>
+      <p class="text-lg"><span class="font-bold">Latitude / Longitude : </span>{{ evenement.lieu.lat }}
+        / {{ evenement.lieu.long }}</p>
+      <p class="text-lg"><span class="font-bold">Description : </span>{{ evenement.description }}</p>
+    </div>
+    <div class="flex flex-col gap-6">
+      @if (evenement.artistes.length > 0) {
+        <h2 class="text-xl font-bold mb-2 text-center">Artistes:</h2>
+        @for (artiste of evenement.artistes; track artiste) {
+          <p class="text-lg"><span class="font-bold">{{ artiste.nom }}</span> - {{ artiste.genre }}</p>
+        }
+      }
+    </div>
+    <div class="mb-4">
+      @if (evenement.prix.length > 0) {
+        <h2 class="text-xl font-bold mb-2 text-center">Prix:</h2>
+        @for (prix of evenement.prix; track prix) {
+          <div class="mb-2">
+            <p class="text-lg">{{ prix.categorie }}</p>
+            <p class="text-lg">Valeur : {{ prix.valeur }}</p>
+            <p class="text-lg">Nombre : {{ prix.nombre }}</p>
+          </div>
+        }
+      }
+    </div>
+
+    @if (authService.userValue.role === 'ADMIN' || authService.userValue.role === 'GESTIONNAIRE') {
+      @if (isModifOpen) {
+        <h1 class="text-2xl font-bold mb-2 text-center">Formulaire de modification d'évènement</h1>
+        <button type="button" class="px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600" (click)="closeModif()">
+          Annuler
+        </button>
+        @if (authService.userValue.role === "ADMIN") {
+          <button mat-flat-button (click)="confirmeSupprime(evenement.id)">
+            <div class="self-center">
+              <mat-icon>delete</mat-icon>
+            </div>
+          </button>
+        }
+
+        <div class="mt-4 flex flex-col gap-6">
+          <form (ngSubmit)="updateInfos()" id="mainForm">
+            <mat-tab-group>
+              <mat-tab label="Informations principales">
+                <div class="flex flex-col gap-3 mt-4">
+                  <mat-form-field appearance="fill">
+                    <mat-label>Titre</mat-label>
+                    <input matInput type="text" [(ngModel)]="formEvenement.titre" name="titre"
+                           class="px-2 py-1 border rounded">
+                  </mat-form-field>
+                  <mat-form-field appearance="fill">
+                    <mat-label>Type</mat-label>
+                    <mat-select [(ngModel)]="formEvenement.type" name="type" class="px-2 py-1">
+                      @for (type of evenementService.tousLesTypesEvenement; track type) {
+                        <mat-option value="{{type}}">{{ type }}</mat-option>
+                      }
+                    </mat-select>
+                  </mat-form-field>
+                  <mat-form-field appearance="fill">
+                    <mat-label>Description</mat-label>
+                    <textarea matInput [(ngModel)]="formEvenement.description" name="description"
+                              class="px-2 py-1"></textarea>
+                  </mat-form-field>
+
+                  <mat-form-field appearance="fill">
+                    <mat-label>Date</mat-label>
+                    <input matInput [(ngModel)]="formEvenement.date_event" type="date" name="date_event"
+                           class="px-2 py-1 border rounded">
+                  </mat-form-field>
+                </div>
+              </mat-tab>
+              <mat-tab label="Artistes">
+                <div class="flex flex-col gap-3 mt-4">
+                  <div class="flex flex-col gap-4">
+                    <h3 class="text-md font-bold mb-2 text-blue-600">Artistes présents :</h3>
+                    @for (artiste of formEvenement.artistes; track artiste) {
+                      <div class="flex flex-row gap-2 m-2">
+                        <p class="font-bold">{{ artiste.nom }} - </p>
+                        <p>{{ artiste.genre }}</p>
+                        <button mat-raised-button color="accent" (click)="supprimeArtiste(artiste.nom)">Supprimer
+                        </button>
+                      </div>
+                    }
+                  </div>
+
+                  <form (ngSubmit)="recupererArtiste(recupArtiste)" id="recupererArtiste" class="flex flex-row gap-6">
+                    <mat-form-field appearance="fill">
+                      <mat-label>Récupérer un artiste</mat-label>
+                      <mat-select [(ngModel)]="recupArtiste" name="nomArtiste" class="rounded-lg text-center">
+                        @for (artiste of artistesService.artistesValue; track artiste) {
+                          <mat-option value="{{artiste.nom}}">{{ artiste.nom }}</mat-option>
+                        }
+                      </mat-select>
+                    </mat-form-field>
+                    <button type="submit" form="recupererArtiste" class="m-2" mat-raised-button color="primary">
+                      Récupérer
+                    </button>
+                  </form>
+                </div>
+              </mat-tab>
+              <mat-tab label="Prix">
+                <div class="flex flex-col gap-3 mt-4">
+                  <h3 class="text-md font-bold mb-2 text-blue-600">Prix actuels :</h3>
+                  @for (prix of formEvenement.prix; track prix) {
+                    <form (ngSubmit)="supprimePrix(prix.categorie)" class="flex flex-row gap-6">
+                      <p><span class="font-bold">Catégorie : </span>{{ prix.categorie }} </p>
+                      <p><span class="font-bold">Valeur : </span>{{ prix.valeur }} </p>
+                      <p><span class="font-bold">Nombre : </span>{{ prix.nombre }}</p>
+                      <button mat-raised-button color="accent" type="submit">Supprimer</button>
+                    </form>
+                  }
+
+                  <h3 class="text-md font-bold mb-2 text-blue-600">Créer un prix</h3>
+                  <form (ngSubmit)="ajoutePrix(categoriePrix, nombrePrix, valeurPrix)" id="ajouterPrix">
+                    <div class="flex flex-col gap-6">
+                      <mat-form-field appearance="fill">
+                        <mat-label>Catégorie</mat-label>
+                        <input matInput type="text" [(ngModel)]="categoriePrix" name="categorie"
+                               class="px-2 py-1 border rounded">
+                      </mat-form-field>
+                      <mat-form-field appearance="fill">
+                        <mat-label>Nombre</mat-label>
+                        <input matInput type="number" [(ngModel)]="nombrePrix" name="nombre"
+                               class="px-2 py-1 border rounded">
+                      </mat-form-field>
+                      <mat-form-field appearance="fill">
+                        <mat-label>Valeur</mat-label>
+                        <input matInput type="number" [(ngModel)]="valeurPrix" name="valeur"
+                               class="px-2 py-1 border rounded">
+                      </mat-form-field>
+                    </div>
+                    <button class="m-2" mat-raised-button color="primary" type="submit" form="ajouterPrix">Ajouter
+                    </button>
+                  </form>
+                </div>
+              </mat-tab>
+            </mat-tab-group>
+            <input type="submit" form="mainForm" value="Enregistrer modifications"
+                   class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">
+          </form>
+        </div>
+
+      } @else {
+        <button type="button" (click)="openModif()" class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">
+          Modifier
+        </button>
+      }
+    }
+
+    <div class="flex justify-center items-center mt-4">
+      @if (authService.isClient$) {
+        <button (click)="reserverEvenement()" class="text-white bg-gradient-to-r from-blue-500 via-blue-600 to-blue-700 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2" >Réserver</button>
+      }
+    </div>
+
+  </div>
+}
