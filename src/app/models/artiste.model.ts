@@ -1,5 +1,5 @@
 export interface Artiste {
-  id?: number;
+  id: number;
   nom: string;
   genre: string;
   created_at?: string;
@@ -16,8 +16,3 @@ export const GENRES_ARTISTE = [
   "COMEDIEN",
   "VARIETE"
 ];
-
-export const ANONYMOUS_ARTISTE: Artiste = {
-  nom: '',
-  genre: ''
-}
