@@ -2,7 +2,12 @@ import { Injectable } from '@angular/core';
 import {HttpClient, HttpHeaders, HttpParams} from "@angular/common/http";
 import {Router} from "@angular/router";
 import {BehaviorSubject, catchError, map, Observable, shareReplay} from "rxjs";
-import {ANONYMOUS_EVENEMENT, Evenement, EvenementUpdate, TYPES_EVENEMENT} from "../models/evenement.model";
+import {
+  ANONYMOUS_EVENEMENT,
+  Evenement,
+  EvenementUpdate,
+  TYPES_EVENEMENT
+} from "../models/evenement.model";
 import {environment} from "../../environments/environment";
 import {Lieu} from "../models/lieu.model";
 
@@ -112,7 +117,7 @@ export class EvenementService {
 
   updateEvenement(evenement: EvenementUpdate): Observable<Evenement> {
     console.log('updateEvenement');
-    console.log(evenement)
+    console.log("evenement envoyé", evenement)
     return this.http.put<any>(`${environment.apiUrl}/api/evenements/${evenement.id}`, evenement, httpOptions)
       .pipe(
         map(rep => {
@@ -122,6 +127,38 @@ export class EvenementService {
         catchError(err => {
           console.log(err);
           throw new Error(`updateEvenement result : ${err}`)
+        })
+      );
+  }
+
+  updateArtistesEvenement(id: number, artistes: {"artistes": [number, number][]}): Observable<Evenement> {
+    console.log('updateArtistesEvenement');
+    console.log(artistes);
+    return this.http.put<any>(`${environment.apiUrl}/api/evenements/${id}/artistes`, artistes, httpOptions)
+      .pipe(
+        map(rep => {
+          console.log(rep);
+          return rep.data as Evenement;
+        }),
+        catchError(err => {
+          console.log(err);
+          throw new Error(`updateArtistesEvenement result : ${err}`)
+        })
+      );
+  }
+
+  updatePrixEvenement(evenement: EvenementUpdate): Observable<Evenement> {
+    console.log('updatePrixEvenement');
+    console.log("prix" , evenement.prix, "id", evenement.id)
+    return this.http.post<any>(`${environment.apiUrl}/api/evenements/prix/${evenement.id}`, evenement.prix, httpOptions)
+      .pipe(
+        map(rep => {
+          console.log(rep);
+          return rep.data as Evenement;
+        }),
+        catchError(err => {
+          console.log(err);
+          throw new Error(`updatePrixEvenement result : ${err}`)
         })
       );
   }

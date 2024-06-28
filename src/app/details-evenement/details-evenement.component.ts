@@ -13,6 +13,13 @@ import {ArtisteService} from "../services/artiste.service";
 import {MatIcon} from "@angular/material/icon";
 import {SupprEvenementModalComponent} from "../suppr-evenement-modal/suppr-evenement-modal.component";
 import {MatDialog} from "@angular/material/dialog";
+import {MatProgressSpinner} from "@angular/material/progress-spinner";
+import {MatFormField, MatHint, MatLabel} from "@angular/material/form-field";
+import {MatInput} from "@angular/material/input";
+import {MatOption} from "@angular/material/autocomplete";
+import {MatSelect} from "@angular/material/select";
+import {MatDatepicker, MatDatepickerInput, MatDatepickerToggle} from "@angular/material/datepicker";
+import {MatTab, MatTabGroup} from "@angular/material/tabs";
 
 @Component({
   selector: 'app-details-evenement',
@@ -20,7 +27,19 @@ import {MatDialog} from "@angular/material/dialog";
   imports: [
     MatButton,
     FormsModule,
-    MatIcon
+    MatIcon,
+    MatProgressSpinner,
+    MatFormField,
+    MatLabel,
+    MatInput,
+    MatOption,
+    MatSelect,
+    MatDatepickerInput,
+    MatDatepickerToggle,
+    MatDatepicker,
+    MatHint,
+    MatTab,
+    MatTabGroup
   ],
   templateUrl: './details-evenement.component.html',
   styleUrl: './details-evenement.component.css'
@@ -66,7 +85,6 @@ export class DetailsEvenementComponent implements OnInit {
     this.evenementService.fetchEvenement(this.id).subscribe(evenement => {
       this.evenement = evenement;
       this.formEvenement = {...this.evenement};
-      console.log(this.evenement)
     });
     this.artistesService.fetchArtistes().subscribe(artistes => {
       this.artistes = artistes;
@@ -85,21 +103,23 @@ export class DetailsEvenementComponent implements OnInit {
   updateInfos() {
     console.log("updateInfos");
 
-    let transformedPrix = this.evenement.prix.map(prix => {
-      if (typeof prix.categorie === 'string' && typeof prix.nombre === 'number' && typeof prix.valeur === 'number') {
-        return [prix.categorie, prix.nombre, prix.valeur];
-      } else {
-        return [];
-      }
-    }).filter(item => item.length > 0);
+    let transformedPrix: { categorie: string, nombre: number, valeur: number }[] = this.formEvenement.prix
+      .filter(prix => typeof prix.categorie === 'string' && typeof prix.nombre === 'number' && typeof prix.valeur === 'number')
+      .map(prix => ({ categorie: prix.categorie, nombre: prix.nombre, valeur: prix.valeur }));
 
-    let transformedArtistes = this.evenement.artistes.map((artiste, index) => {
+    let transformedArtistes = this.formEvenement.artistes.map((artiste, index) => {
       if (typeof artiste.id === 'number') {
         return [artiste.id, index + 1];
       } else {
         return [];
       }
     }).filter(item => item.length > 0);
+
+    let artistesUpload: {artistes: [number, number][]} = {artistes:
+        this.formEvenement.artistes
+          .filter(artiste => typeof artiste.id === 'number')
+          .map((artiste, index) => [artiste.id, index + 1] as [number, number])
+    };
 
     let lieu_id = this.formEvenement.lieu && typeof this.formEvenement.lieu.id === 'number' ? this.formEvenement.lieu.id : -1;
 
@@ -111,7 +131,7 @@ export class DetailsEvenementComponent implements OnInit {
       date_event: this.formEvenement.date_event,
       lieu_id: lieu_id,
       artistes: transformedArtistes as [[number, number]],
-      prix: transformedPrix as [[string, number, number]]
+      prix: transformedPrix
     };
 
     this.evenementService.updateEvenement(toSend).subscribe(updatedEvenement => {
@@ -119,6 +139,12 @@ export class DetailsEvenementComponent implements OnInit {
       this.closeModif();
     }, error => {
       console.error('Error updating evenement', error);
+    });
+    this.evenementService.updateArtistesEvenement(this.evenement.id, artistesUpload).subscribe(updatedEvenement => {
+      this.evenement = updatedEvenement;
+    });
+    this.evenementService.updatePrixEvenement(toSend).subscribe(updatedEvenement => {
+      this.evenement = updatedEvenement;
     });
   }
 
@@ -139,7 +165,7 @@ export class DetailsEvenementComponent implements OnInit {
   }
 
   ajoutePrix(categorie: string, nombre: number, valeur: number) {
-    const nouveauPrix: Prix = { categorie, nombre, valeur, evenement_id: this.formEvenement.id};
+    const nouveauPrix: Prix = { categorie, nombre, valeur, evenement_id: this.formEvenement.id, places_restantes:0};
     this.formEvenement.prix.push(nouveauPrix);
   }
 
@@ -165,8 +191,8 @@ export class DetailsEvenementComponent implements OnInit {
       }
     });
   }
-
   reserverEvenement(): void {
     this.router.navigateByUrl('/reserver/' + this.id);
   }
+
 }
