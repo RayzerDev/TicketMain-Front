@@ -12,6 +12,17 @@ export interface Evenement {
   prix: Prix[];
 }
 
+export interface EvenementUpdate {
+  id: number;
+  titre: string;
+  type: string;
+  description: string;
+  date_event: string;
+  lieu_id: number;
+  artistes: [number, number][];
+  prix: [string, number, number][];
+}
+
 export const ANONYMOUS_EVENEMENT: Evenement = {
   id: -1,
   titre: '',

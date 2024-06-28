@@ -11,19 +11,24 @@ import {DetailsClientComponent} from "./details-client/details-client.component"
 import {EvenementsComponent} from "./evenements/evenements.component";
 import {DetailsEvenementComponent} from "./details-evenement/details-evenement.component";
 import {ReserverComponent} from "./reserver/reserver.component";
+import {CreerEvenementComponent} from "./creer-evenement/creer-evenement.component";
+import {authGuard} from "./services/auth.guard";
+import {gestionnaireGuard} from "./services/gestionnaire.guard";
+import {actifGuard} from "./services/actif.guard";
 
 export const routes: Routes = [
   {path: '', redirectTo: 'accueil', pathMatch: 'full'},
   {path: 'accueil', component: AccueilComponent},
   {path: 'login', component: LoginComponent},
   {path: 'register', component: RegisterComponent},
-  {path: 'profil', component: ProfilComponent},
-  {path: 'clients', component: ClientsComponent },
+  {path: 'profil', component: ProfilComponent, canActivate: [authGuard] },
+  {path: 'clients', component: ClientsComponent, canActivate: [gestionnaireGuard] },
   {path: 'contact', component: ContactComponent},
   {path: 'aPropos', component: AproposComponent},
   {path: 'evenements', component: EvenementsComponent},
-  {path: 'evenements/:id', component: DetailsEvenementComponent},
-  {path: 'clients/:id', component: DetailsClientComponent},
   {path: 'reserver/:id', component: ReserverComponent},
+  {path: 'evenements/create', component: CreerEvenementComponent, canActivate: [gestionnaireGuard]},
+  {path: 'evenements/:id', component: DetailsEvenementComponent, canActivate: [actifGuard]},
+  {path: 'clients/:id', component: DetailsClientComponent, canActivate: [gestionnaireGuard]},
   {path: '**', component: NotFoundComponent},
 ];

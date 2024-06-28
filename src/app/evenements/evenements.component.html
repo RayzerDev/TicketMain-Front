@@ -25,6 +25,9 @@
     <button (click)="fetchEvenements()" class="p-2 bg-blue-500 text-white rounded-md hover:bg-blue-600">Appliquer
       filtres
     </button>
+    @if (authService.userValue.role === "GESTIONNAIRE" || authService.userValue.role === "ADMIN") {
+      <button (click)="router.navigateByUrl('/evenements/create')" class="p-2 rounded text-white bg-blue-500 hover:bg-blue-600">Créer un evenement</button>
+    }
   </div>
 
   @if (loading) {
@@ -38,14 +41,13 @@
           </mat-card-header>
           <mat-card-content>
             <div class="flex flex-col gap-6">
-              <p>{{ evenement.type }}</p>
+              <mat-chip class="w-min mt-5">{{ evenement.type }}</mat-chip>
               <p>{{ evenement.date_event }}</p>
               <div>
                 <h2 class="font-xl font-bold">Lieu :</h2>
                 <p>{{ evenement.lieu.nom }}</p>
                 <p>{{ evenement.lieu.adresse }} - {{ evenement.lieu.ville }}</p>
               </div>
-
               @if (evenement.artistes.length > 0) {
                 <h2 class="font-xl font-bold">Artistes:</h2>
                 @for (artiste of evenement.artistes; track artiste) {
@@ -54,19 +56,12 @@
               }
             </div>
           </mat-card-content>
-          <mat-card-actions class="self-center">
+          <mat-card-actions class="self-center mt-auto">
             <button mat-flat-button (click)="router.navigateByUrl('/evenements/' + evenement.id)">
               <div>
                 <mat-icon class="content-center">visibility</mat-icon>
               </div>
             </button>
-            @if (authService.userValue.role === "ADMIN" || authService.userValue.role === "GESTIONNAIRE") {
-              <button mat-flat-button (click)="router.navigateByUrl('/evenement/' + evenement.id + '?edit=true')">
-                <div class="self-center">
-                  <mat-icon>edit</mat-icon>
-                </div>
-              </button>
-            }
             @if (authService.userValue.role === "ADMIN") {
               <button mat-flat-button (click)="confirmeSupprime(evenement.id)">
                 <div class="self-center">

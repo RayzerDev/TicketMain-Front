@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import {HttpClient, HttpHeaders, HttpParams} from "@angular/common/http";
 import {Router} from "@angular/router";
 import {BehaviorSubject, catchError, map, Observable, shareReplay} from "rxjs";
-import {ANONYMOUS_EVENEMENT, Evenement, TYPES_EVENEMENT} from "../models/evenement.model";
+import {ANONYMOUS_EVENEMENT, Evenement, EvenementUpdate, TYPES_EVENEMENT} from "../models/evenement.model";
 import {environment} from "../../environments/environment";
 import {Lieu} from "../models/lieu.model";
 
@@ -106,6 +106,38 @@ export class EvenementService {
         catchError(err => {
           console.log(err);
           throw new Error(`supprimerEvenement result : ${err}`)
+        })
+      );
+  }
+
+  updateEvenement(evenement: EvenementUpdate): Observable<Evenement> {
+    console.log('updateEvenement');
+    console.log(evenement)
+    return this.http.put<any>(`${environment.apiUrl}/api/evenements/${evenement.id}`, evenement, httpOptions)
+      .pipe(
+        map(rep => {
+          console.log(rep);
+          return rep.data as Evenement;
+        }),
+        catchError(err => {
+          console.log(err);
+          throw new Error(`updateEvenement result : ${err}`)
+        })
+      );
+  }
+
+  creerEvenement(evenement: EvenementUpdate): Observable<Evenement> {
+    console.log('creerEvenement');
+    console.log(evenement)
+    return this.http.post<any>(`${environment.apiUrl}/api/evenements`, evenement, httpOptions)
+      .pipe(
+        map(rep => {
+          console.log(rep);
+          return rep.data as Evenement;
+        }),
+        catchError(err => {
+          console.log(err);
+          throw new Error(`creerEvenement result : ${err}`)
         })
       );
   }

@@ -1,49 +1,129 @@
-<div>
-  <h1>{{evenement.titre}}</h1>
-  <div>
-    <p>{{evenement.type}}</p>
-    <p>{{evenement.date_event}}</p>
-    <p>{{evenement.lieu.nom}} - {{evenement.lieu.adresse}} {{evenement.lieu.ville}}</p>
-    <p>{{evenement.lieu.lat}} {{evenement.lieu.long}}</p>
-    <p>{{evenement.description}}</p>
+<div class="p-6 bg-white rounded shadow flex flex-col gap-6">
+  <h1 class="text-2xl font-bold mb-4 text-center">{{evenement.titre}}</h1>
+  <div class="flex flex-col gap-6">
+    <p class="text-lg"><span class="font-bold">Type : </span>{{evenement.type}}</p>
+    <p class="text-lg"><span class="font-bold">Date : </span>{{evenement.date_event}}</p>
+    <p class="text-lg">{{evenement.lieu.nom}} - {{evenement.lieu.adresse}} {{evenement.lieu.ville}}</p>
+    <p class="text-lg">{{evenement.lieu.lat}} {{evenement.lieu.long}}</p>
+    <p class="text-lg">{{evenement.description}}</p>
   </div>
-  <div>
+  <div class="flex flex-col gap-6">
     @if (evenement.artistes.length > 0) {
-      <h2>Artistes:</h2>
+      <h2 class="text-xl font-bold mb-2 text-center">Artistes:</h2>
       @for (artiste of evenement.artistes; track artiste) {
-        <p>{{artiste.nom}}</p>
+        <p class="text-lg"><span class="font-bold">{{artiste.nom}}</span> - {{artiste.genre}}</p>
       }
     }
   </div>
-  <div>
+  <div class="mb-4">
     @if (evenement.prix.length > 0) {
-      <h2>Prix:</h2>
+      <h2 class="text-xl font-bold mb-2 text-center">Prix:</h2>
       @for (prix of evenement.prix; track prix) {
-        <div>
-          <p>{{prix.categorie}}</p>
-          <p>Valeur : {{prix.valeur}}</p>
-          <p>Nombre : {{prix.nombre}}</p>
+        <div class="mb-2">
+          <p class="text-lg">{{prix.categorie}}</p>
+          <p class="text-lg">Valeur : {{prix.valeur}}</p>
+          <p class="text-lg">Nombre : {{prix.nombre}}</p>
         </div>
       }
     }
   </div>
 
-  @if (authService.isGestionnaire$) {
+  @if (authService.userValue.role === 'ADMIN' || authService.userValue.role === 'GESTIONNAIRE') {
     @if(isModifOpen) {
-      <button (click)="closeModif()">Annuler</button>
+      <h1 class="text-2xl font-bold mb-2 text-center">Formulaire de modification d'évènement</h1>
+      <button type="button" class="px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600" (click)="closeModif()">Annuler</button>
+      @if (authService.userValue.role === "ADMIN") {
+        <button mat-flat-button (click)="confirmeSupprime(evenement.id)">
+          <div class="self-center">
+            <mat-icon>delete</mat-icon>
+          </div>
+        </button>
+      }
 
-      <div id="infosPrincipales">
+      <div class="mt-4 flex flex-col gap-6">
 
-      </div>
+        <form (ngSubmit)="updateInfos()" id="mainForm">
 
-      <div id="artistes">
-      </div>
+          <h2 class="text-xl font-bold mb-2 text-blue-500 text-center">Informations principales</h2>
 
-      <div id="prix">
+          <label class="block mb-2">
+            Titre:
+            <input type="text" [(ngModel)]="formEvenement.titre" name="titre" class="px-2 py-1 border rounded">
+          </label>
+          <label class="block mb-2">
+            Type:
+            <select [(ngModel)]="formEvenement.type" name="type" class="px-2 py-1 border rounded">
+              @for(type of evenementService.tousLesTypesEvenement; track type) {
+                <option [value]="type">{{type}}</option>
+              }
+            </select>
+          </label>
+          <label class="block mb-2">
+            Description:
+            <textarea [(ngModel)]="formEvenement.description" name="description" class="px-2 py-1 border rounded"></textarea>
+          </label>
+          <label class="block mb-2">
+            Date:
+            <input [(ngModel)]="formEvenement.date_event" type="date" name="date_event" class="px-2 py-1 border rounded">
+          </label>
+
+          <h2 class="text-xl text-center font-bold mb-2 text-blue-500">Artistes</h2>
+
+          <div class="flex flex-col gap-4">
+            @for(artiste of formEvenement.artistes ; track artiste) {
+              <div class="flex flex-row gap-2">
+                <p class="font-bold">{{artiste.nom}} - </p>
+                <p>{{artiste.genre}}</p>
+                <input type="button" (click)="supprimeArtiste(artiste.nom)" value="Supprimer">
+              </div>
+            }
+          </div>
+
+          <h3 class="text-md font-bold my-6 text-blue-600">Récupérer un artiste</h3>
+          <form (ngSubmit)="recupererArtiste(recupArtiste)" id="recupererArtiste" class="flex flex-row gap-6">
+            <select [(ngModel)]="recupArtiste" name="nomArtiste" class="rounded-lg text-center">
+              @for(artiste of artistesService.artistesValue; track artiste) {
+                <option [value]="artiste.nom">{{artiste.nom}}</option>
+              }
+            </select>
+            <input type="submit" form="recupererArtiste" value="Récupérer" class="border rounded-lg p-4">
+          </form>
+
+          <h2 class="text-xl text-center font-bold mb-2 text-blue-500">Prix</h2>
+
+          @for(prix of formEvenement.prix ; track prix) {
+            <form (ngSubmit)="supprimePrix(prix.categorie)" class="flex flex-row gap-6">
+              <p>{{prix.categorie}} - </p>
+              <p>{{prix.valeur}} - </p>
+              <p>{{prix.nombre}}</p>
+              <input type="submit" value="Supprimer">
+            </form>
+          }
+
+          <h3 class="text-md font-bold mb-2 text-blue-600">Créer un prix</h3>
+          <form (ngSubmit)="ajoutePrix(categoriePrix, nombrePrix, valeurPrix)" id="ajouterPrix" >
+            <div class="flex flex-col gap-6">
+              <label>
+                Catégorie:
+                <input type="text" [(ngModel)]="categoriePrix" name="categorie" class="px-2 py-1 border rounded">
+              </label>
+              <label>
+                Nombre:
+                <input type="number" [(ngModel)]="nombrePrix" name="nombre" class="px-2 py-1 border rounded">
+              </label>
+              <label>
+                Valeur:
+                <input type="number" [(ngModel)]="valeurPrix" name="valeur" class="px-2 py-1 border rounded">
+              </label>
+            </div>
+            <input type="submit" value="Ajouter" form="ajouterPrix" class="border rounded-lg p-2 my-2">
+          </form>
+          <input type="submit" form="mainForm" value="Enregistrer modifications" class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">
+        </form>
       </div>
 
     } @else {
-      <button (click)="openModif()">Modifier</button>
+      <button type="button" (click)="openModif()" class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">Modifier</button>
     }
   }
 
