@@ -1,0 +1,25 @@
+<div class="container">
+  <h1>Mes réservations</h1>
+  @for(reservation of reservations ; track reservation.id)
+  {
+    <div class="reservation-card">
+      <div class="reservation-card-header">
+        <h2>Réservation #{{reservation.id}}</h2>
+      </div>
+      <div class="reservation-card-content">
+        <p>Événement: {{reservation.evenement_id}}</p>
+        <p>Date: {{reservation.date_res}}</p>
+        <p>Statut: {{reservation.statut}}</p>
+      </div>
+      <div class="reservation-card-actions">
+          <button (click)="changeReservationStatus(reservation.id, reservation.statut)">
+            @if(reservation.statut == "EN_ATTENTE"){Payer} @else if (reservation.statut == "PAYE") {Edité}
+          </button>
+        @if( userRole == "GESTIONNAIRE" || userRole == "ADMIN"){
+          <button (click)="updateReservation(reservation.id, reservation)">Mettre à jour</button>
+          <button (click)="deleteReservation(reservation.id)">Supprimer</button>
+        }
+      </div>
+    </div>
+  }
+</div>
