@@ -165,7 +165,7 @@ export class DetailsEvenementComponent implements OnInit {
   }
 
   ajoutePrix(categorie: string, nombre: number, valeur: number) {
-    const nouveauPrix: Prix = { categorie, nombre, valeur, evenement_id: this.formEvenement.id};
+    const nouveauPrix: Prix = { categorie, nombre, valeur, evenement_id: this.formEvenement.id, places_restantes:0};
     this.formEvenement.prix.push(nouveauPrix);
   }
 
@@ -191,4 +191,8 @@ export class DetailsEvenementComponent implements OnInit {
       }
     });
   }
+  reserverEvenement(): void {
+    this.router.navigateByUrl('/reserver/' + this.id);
+  }
+
 }
