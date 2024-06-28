@@ -1,0 +1,18 @@
+@if (loading) {
+  <mat-spinner class="m-auto"></mat-spinner>
+} @else {
+  @if(error != ''){
+    <p class="text-red-500">{{error}}</p>
+  }
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="flex flex-col space-y-4 text-zinc-950">
+    <div class="flex flex-col">
+      <label for="email" class="mb-2 font-bold text-lg text-gray-900">Adresse mail:</label>
+      <input type="email" id="email" formControlName="email" class="p-2 border border-gray-300 rounded">
+    </div>
+    <div class="flex flex-col">
+      <label for="password" class="mb-2 font-bold text-lg text-gray-900">Mot de passe:</label>
+      <input type="password" id="password" formControlName="password" class="p-2 border border-gray-300 rounded">
+    </div>
+    <button type="submit" class="p-2 bg-blue-500 text-white rounded hover:bg-blue-600">Se connecter</button>
+  </form>
+}
