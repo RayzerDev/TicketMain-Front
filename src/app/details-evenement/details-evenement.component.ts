@@ -85,15 +85,11 @@ export class DetailsEvenementComponent implements OnInit {
   updateInfos() {
     console.log("updateInfos");
 
-    let transformedPrix = this.evenement.prix.map(prix => {
-      if (typeof prix.categorie === 'string' && typeof prix.nombre === 'number' && typeof prix.valeur === 'number') {
-        return [prix.categorie, prix.nombre, prix.valeur];
-      } else {
-        return [];
-      }
-    }).filter(item => item.length > 0);
+    let transformedPrix: { categorie: string, nombre: number, valeur: number }[] = this.formEvenement.prix
+      .filter(prix => typeof prix.categorie === 'string' && typeof prix.nombre === 'number' && typeof prix.valeur === 'number')
+      .map(prix => ({ categorie: prix.categorie, nombre: prix.nombre, valeur: prix.valeur }));
 
-    let transformedArtistes = this.evenement.artistes.map((artiste, index) => {
+    let transformedArtistes = this.formEvenement.artistes.map((artiste, index) => {
       if (typeof artiste.id === 'number') {
         return [artiste.id, index + 1];
       } else {
@@ -111,7 +107,7 @@ export class DetailsEvenementComponent implements OnInit {
       date_event: this.formEvenement.date_event,
       lieu_id: lieu_id,
       artistes: transformedArtistes as [[number, number]],
-      prix: transformedPrix as [[string, number, number]]
+      prix: transformedPrix
     };
 
     this.evenementService.updateEvenement(toSend).subscribe(updatedEvenement => {
@@ -120,6 +116,13 @@ export class DetailsEvenementComponent implements OnInit {
     }, error => {
       console.error('Error updating evenement', error);
     });
+    this.evenementService.updateArtistesEvenement(toSend).subscribe(updatedEvenement => {
+      this.evenement = updatedEvenement;
+    });
+    this.evenementService.updatePrixEvenement(toSend).subscribe(updatedEvenement => {
+      this.evenement = updatedEvenement;
+    });
+
   }
 
 

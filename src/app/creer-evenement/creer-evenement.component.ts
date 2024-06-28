@@ -9,6 +9,7 @@ import {filter, Subscription} from "rxjs";
 import {ArtisteService} from "../services/artiste.service";
 import {ANONYMOUS_LIEU, Lieu} from "../models/lieu.model";
 import {FormsModule} from "@angular/forms";
+import {ANONYMOUS_PRIX} from "../models/prix.model";
 
 @Component({
   selector: 'app-creer-evenement',
@@ -70,7 +71,7 @@ export class CreerEvenementComponent implements OnInit{
       date_event: this.evenement.date_event,
       lieu_id: this.selectedLieu,
       artistes: artistes,
-      prix: [["test", 0, 0]]
+      prix: [ANONYMOUS_PRIX]
     };
 
     this.evenementService.creerEvenement(evenement).subscribe(() => {
