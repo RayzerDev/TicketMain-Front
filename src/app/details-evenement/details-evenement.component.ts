@@ -97,6 +97,12 @@ export class DetailsEvenementComponent implements OnInit {
       }
     }).filter(item => item.length > 0);
 
+    let artistesUpload: {artistes: [number, number][]} = {artistes:
+        this.formEvenement.artistes
+          .filter(artiste => typeof artiste.id === 'number')
+          .map((artiste, index) => [artiste.id, index + 1] as [number, number])
+    };
+
     let lieu_id = this.formEvenement.lieu && typeof this.formEvenement.lieu.id === 'number' ? this.formEvenement.lieu.id : -1;
 
     let toSend: EvenementUpdate = {
@@ -116,13 +122,12 @@ export class DetailsEvenementComponent implements OnInit {
     }, error => {
       console.error('Error updating evenement', error);
     });
-    this.evenementService.updateArtistesEvenement(toSend).subscribe(updatedEvenement => {
+    this.evenementService.updateArtistesEvenement(this.evenement.id, artistesUpload).subscribe(updatedEvenement => {
       this.evenement = updatedEvenement;
     });
     this.evenementService.updatePrixEvenement(toSend).subscribe(updatedEvenement => {
       this.evenement = updatedEvenement;
     });
-
   }
 
 

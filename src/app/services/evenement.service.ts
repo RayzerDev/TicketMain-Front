@@ -112,7 +112,7 @@ export class EvenementService {
 
   updateEvenement(evenement: EvenementUpdate): Observable<Evenement> {
     console.log('updateEvenement');
-    console.log(evenement.prix)
+    console.log("evenement envoyé", evenement)
     return this.http.put<any>(`${environment.apiUrl}/api/evenements/${evenement.id}`, evenement, httpOptions)
       .pipe(
         map(rep => {
@@ -126,13 +126,12 @@ export class EvenementService {
       );
   }
 
-  updateArtistesEvenement(evenement: EvenementUpdate): Observable<Evenement> {
+  updateArtistesEvenement(id: number, artistes: {"artistes": [number, number][]}): Observable<Evenement> {
     console.log('updateArtistesEvenement');
-    console.log(evenement.artistes)
-    return this.http.put<any>(`${environment.apiUrl}/api/evenements/${evenement.id}/artistes`, evenement.artistes, httpOptions)
+    console.log(artistes);
+    return this.http.put<any>(`${environment.apiUrl}/api/evenements/${id}/artistes`, artistes, httpOptions)
       .pipe(
         map(rep => {
-          console.log("artistes : " ,evenement.artistes)
           console.log(rep);
           return rep.data as Evenement;
         }),
