@@ -25,6 +25,9 @@
     <button (click)="fetchEvenements()" class="p-2 bg-blue-500 text-white rounded-md hover:bg-blue-600">Appliquer
       filtres
     </button>
+    @if (authService.userValue.role === "GESTIONNAIRE" || authService.userValue.role === "ADMIN") {
+      <button (click)="router.navigateByUrl('/evenements/create')" class="p-2 rounded text-white bg-blue-500 hover:bg-blue-600">Créer un evenement</button>
+    }
   </div>
 
   @if (loading) {

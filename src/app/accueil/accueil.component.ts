@@ -37,17 +37,12 @@ export class AccueilComponent implements OnInit{
   ngOnInit(): void {
     this.authService.loadUserFromLocalStorage();
 
-    this.authService.user$
-      .pipe(filter(user => user && user.id !== ANONYMOUS_USER.id))
-      .subscribe(user => {
-
-        this.evenementService.fetchEvenements().subscribe(evenements => {
-          this.evenements = evenements
-            .filter(evenement => new Date(evenement.date_event) > new Date())
-            .slice(0, 6);
-          this.loading = false;
-        });
-      });
+    this.evenementService.fetchEvenements().subscribe(evenements => {
+      this.evenements = evenements
+        .filter(evenement => new Date(evenement.date_event) > new Date())
+        .slice(0, 6);
+      this.loading = false;
+    });
   }
 
 }

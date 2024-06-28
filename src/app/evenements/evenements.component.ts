@@ -51,11 +51,10 @@ export class EvenementsComponent implements OnInit {
 
   ngOnInit(): void {
     this.authService.loadUserFromLocalStorage();
-
+    this.fetchEvenements()
     this.authService.user$
       .pipe(filter(user => user && user.id !== ANONYMOUS_USER.id))
       .subscribe(user => {
-        this.fetchEvenements()
         this.evenementService.fetchLieux().subscribe(lieux => {
           this.lieux = lieux;
           console.log(this.lieux)

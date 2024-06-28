@@ -29,7 +29,7 @@ export class ArtisteService {
   }
 
   fetchArtistes(): Observable<Artiste[]> {
-    console.log('fetchLieux');
+    console.log('fetchArtistes');
     return this.http.get<any>(`${environment.apiUrl}/api/evenements/artistes`, httpOptions)
       .pipe(
         map(rep => {

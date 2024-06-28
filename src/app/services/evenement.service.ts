@@ -126,6 +126,22 @@ export class EvenementService {
       );
   }
 
+  creerEvenement(evenement: EvenementUpdate): Observable<Evenement> {
+    console.log('creerEvenement');
+    console.log(evenement)
+    return this.http.post<any>(`${environment.apiUrl}/api/evenements`, evenement, httpOptions)
+      .pipe(
+        map(rep => {
+          console.log(rep);
+          return rep.data as Evenement;
+        }),
+        catchError(err => {
+          console.log(err);
+          throw new Error(`creerEvenement result : ${err}`)
+        })
+      );
+  }
+
   get evenementsValue(): Evenement[] {
     return this.evenementsSubject.value;
   }
