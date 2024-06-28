@@ -1,0 +1,60 @@
+<div>
+  <h1 class="text-2xl font-bold text-center m-6">Création d'évènement</h1>
+  <form class="bg-white rounded shadow flex flex-col gap-6 p-4" (ngSubmit)="creerEvenement()">
+    <mat-tab-group>
+      <mat-tab label="Informations principales">
+        <div class="flex flex-col gap-3 mt-4">
+          <mat-form-field appearance="fill">
+            <mat-label>Titre</mat-label>
+            <input matInput type="text" [(ngModel)]="evenement.titre" name="titre">
+          </mat-form-field>
+          <mat-form-field appearance="fill">
+            <mat-label>Type</mat-label>
+            <mat-select name="type" class="px-2 py-1" [(ngModel)]="evenement.type">
+              @for (type of evenementService.tousLesTypesEvenement; track type) {
+                <mat-option value="{{type}}">{{ type }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field appearance="fill">
+            <mat-label>Description</mat-label>
+            <textarea matInput name="description" class="px-2 py-1"
+                      [(ngModel)]="evenement.description"></textarea>
+          </mat-form-field>
+          <mat-form-field appearance="fill">
+            <mat-label>Date</mat-label>
+            <input matInput type="date" name="date_event" class="px-2 py-1"
+                   [(ngModel)]="evenement.date_event">
+          </mat-form-field>
+        </div>
+      </mat-tab>
+
+      <mat-tab label="Artistes">
+        <div class="flex flex-col gap-3 mt-4">
+          <mat-form-field appearance="fill">
+            <mat-label>Artistes</mat-label>
+            <mat-select name="artistes" class="px-2 py-1" [(ngModel)]="selectedArtists" multiple>
+              @for (artiste of artistesService.artistesValue; track artiste; let index = $index) {
+                <mat-option [value]="index">{{ artiste.nom }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        </div>
+      </mat-tab>
+
+      <mat-tab label="Lieu">
+        <div class="flex flex-col gap-3 mt-4">
+          <mat-form-field appearance="fill">
+            <mat-label>Lieu</mat-label>
+            <mat-select name="lieu" class="px-2 py-1" [(ngModel)]="selectedLieu">
+              @for (lieu of evenementService.lieuxValue; track lieu) {
+                <mat-option [value]="lieu.id">{{ lieu.nom }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+    <button type="submit" class="p-2 rounded text-white bg-blue-500 hover:bg-blue-600">Créer</button>
+  </form>
+</div>
