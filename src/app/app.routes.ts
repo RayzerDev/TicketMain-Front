@@ -10,6 +10,7 @@ import {ClientsComponent} from "./clients/clients.component";
 import {DetailsClientComponent} from "./details-client/details-client.component";
 import {EvenementsComponent} from "./evenements/evenements.component";
 import {DetailsEvenementComponent} from "./details-evenement/details-evenement.component";
+import {ReserverComponent} from "./reserver/reserver.component";
 import {CreerEvenementComponent} from "./creer-evenement/creer-evenement.component";
 import {authGuard} from "./services/auth.guard";
 import {gestionnaireGuard} from "./services/gestionnaire.guard";
@@ -25,6 +26,7 @@ export const routes: Routes = [
   {path: 'contact', component: ContactComponent},
   {path: 'aPropos', component: AproposComponent},
   {path: 'evenements', component: EvenementsComponent},
+  {path: 'reserver/:id', component: ReserverComponent},
   {path: 'evenements/create', component: CreerEvenementComponent, canActivate: [gestionnaireGuard]},
   {path: 'evenements/:id', component: DetailsEvenementComponent, canActivate: [actifGuard]},
   {path: 'clients/:id', component: DetailsClientComponent, canActivate: [gestionnaireGuard]},
