@@ -1,7 +1,7 @@
 import {Component, OnInit} from '@angular/core';
 import {Router} from "@angular/router";
 import {AuthService} from "../services/auth.service";
-import {ANONYMOUS_EVENEMENT, Evenement, EvenementUpdate} from "../models/evenement.model";
+import {ANONYMOUS_EVENEMENT, Evenement,  EvenementUpdate} from "../models/evenement.model";
 import {EvenementService} from "../services/evenement.service";
 import {ANONYMOUS_USER, Client, User} from "../models/user.model";
 import {Artiste} from "../models/artiste.model";
@@ -78,18 +78,15 @@ export class CreerEvenementComponent implements OnInit{
     console.log('artistes:', artistes);
 
     let evenement: EvenementUpdate = {
-      id: 1000,
+      id: -1,
       titre: this.evenement.titre,
       type: this.evenement.type,
       description: this.evenement.description,
       date_event: this.evenement.date_event,
       lieu_id: this.selectedLieu,
       artistes: artistes,
-      prix: [["test", 0, 0]]
+      //prix: []
     };
-
-    console.log('evenement:', evenement);
-    console.log('lieu:', this.selectedLieu);
 
     this.evenementService.creerEvenement(evenement).subscribe(() => {
       this.router.navigate(['/evenements']);

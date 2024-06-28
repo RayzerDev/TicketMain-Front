@@ -6,6 +6,11 @@
         <button (click)="router.navigateByUrl('/clients')">Gestion des clients</button>
       }
       <button (click)="router.navigateByUrl('/evenements')">Evenements</button>
+
+
+      <button (click)="router.navigateByUrl('/reservations')"> Réservations</button>
+
+
     </div>
     <div class="flex flex-row gap-3">
       @if (authService.isLoggedIn$ | async) {
